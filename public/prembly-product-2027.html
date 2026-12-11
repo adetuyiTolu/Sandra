@@ -6,55 +6,50 @@
 <title>Prembly 2027 Product Plan: Walkthrough</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --brand:#37b7ab; --brand-dark:#1f8f84; --brand-tint:#E8F6F4; --ink:#171717; --muted:#5B6470;
-          --line:#E5E7EB; --bg:#F7F9F8; --card:#fff; --amber:#B45309; --amber-tint:#FEF3C7; }
+  :root { --brand:#37b7ab; --brand-dark:#1f8f84; --ink:#171717; --muted:#5B6470; --line:#E5E7EB; --bg:#FFFFFF; }
   html, body { height:100%; }
-  body { background:var(--bg); color:var(--ink); font:400 18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; display:flex; flex-direction:column; }
-  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 28px; display:flex; align-items:center; gap:16px; }
+  body { background:var(--bg); color:var(--ink); font:400 18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; display:flex; flex-direction:column; }
+  header { border-bottom:1px solid var(--line); padding:14px 32px; display:flex; align-items:center; gap:16px; }
   .logo { font-weight:800; font-size:22px; letter-spacing:-.02em; color:var(--brand-dark); }
-  .logo b { color:var(--ink); font-weight:600; font-size:14px; margin-left:10px; letter-spacing:0; }
-  .bar { flex:1; height:6px; background:var(--line); border-radius:3px; overflow:hidden; max-width:420px; margin-left:auto; }
-  .bar i { display:block; height:100%; background:var(--brand); width:0; transition:width .3s; }
+  .logo b { color:var(--muted); font-weight:500; font-size:14px; margin-left:12px; letter-spacing:0; }
+  .bar { flex:1; height:3px; background:var(--line); max-width:420px; margin-left:auto; }
+  .bar i { display:block; height:100%; background:var(--brand); width:0; transition:width .25s; }
   .count { color:var(--muted); font-size:14px; min-width:56px; text-align:right; }
   main { flex:1; overflow-y:auto; }
-  .step { display:none; max-width:880px; margin:0 auto; padding:44px 28px 24px; }
-  .step.on { display:block; animation:in .25s ease; }
-  @keyframes in { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
-  .kicker { color:var(--brand-dark); font-weight:700; font-size:14px; letter-spacing:.06em; text-transform:uppercase; }
-  h1 { font-size:40px; line-height:1.15; margin:8px 0 14px; letter-spacing:-.02em; }
-  h2 { font-size:34px; line-height:1.2; margin:8px 0 12px; letter-spacing:-.015em; }
-  .lead { font-size:20px; color:var(--muted); max-width:700px; margin-bottom:24px; }
-  .cards { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:8px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
-  .card h3 { font-size:19px; margin-bottom:4px; }
+  .step { display:none; max-width:860px; margin:0 auto; padding:56px 32px 32px; }
+  .step.on { display:block; }
+  .kicker { color:var(--muted); font-size:14px; margin-bottom:6px; }
+  h1 { font-size:40px; line-height:1.18; margin:0 0 16px; letter-spacing:-.02em; font-weight:700; }
+  h2 { font-size:32px; line-height:1.2; margin:0 0 12px; letter-spacing:-.015em; font-weight:700; }
+  .lead { font-size:20px; color:var(--muted); max-width:680px; margin-bottom:28px; }
+  .cards { display:grid; gap:0 32px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .card { padding:18px 0; border-top:1px solid var(--line); }
+  .card h3 { font-size:18px; font-weight:600; margin-bottom:4px; }
   .card p { color:var(--muted); font-size:16px; }
-  .card .pill { display:inline-block; background:var(--brand-tint); color:var(--brand-dark); font-weight:700; font-size:13px; padding:3px 10px; border-radius:20px; margin-bottom:10px; }
-  .card.hl { border-color:var(--brand); border-width:2px; }
-  .note { background:var(--brand-tint); border-radius:12px; padding:16px 20px; margin-top:20px; font-size:17px; }
-  .warn { background:var(--amber-tint); color:#78350F; border-radius:12px; padding:14px 18px; margin-top:20px; font-size:15.5px; }
-  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 20px; }
-  .flow span { background:var(--brand); color:#fff; font-weight:600; padding:10px 18px; border-radius:24px; }
-  .flow em { color:var(--brand-dark); font-style:normal; font-weight:700; }
-  ol.list, ul.list { margin:10px 0 0 22px; color:var(--muted); font-size:17px; }
-  ol.list li, ul.list li { margin-top:8px; } ol.list strong, ul.list strong { color:var(--ink); }
-  .q { display:flex; gap:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-top:12px; }
-  .q .n { flex:none; width:34px; height:34px; border-radius:50%; background:var(--brand); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
-  .q h3 { font-size:18px; } .q p { color:var(--muted); font-size:16px; }
-  .gate { margin-top:12px; font-size:15.5px; color:var(--brand-dark); font-weight:600; }
-  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:16px; margin-top:10px; }
-  th, td { text-align:left; padding:11px 16px; border-bottom:1px solid var(--line); }
-  th { background:var(--brand-tint); color:var(--brand-dark); font-size:13px; text-transform:uppercase; letter-spacing:.05em; }
+  .note { margin-top:28px; padding-top:18px; border-top:1px solid var(--line); font-size:17px; max-width:720px; }
+  .fine { margin-top:28px; color:var(--muted); font-size:14.5px; max-width:720px; }
+  .flow { font-size:22px; font-weight:600; margin:4px 0 24px; color:var(--ink); }
+  .flow span { color:var(--ink); } .flow em { color:var(--brand-dark); font-style:normal; margin:0 10px; }
+  ol.list { margin:8px 0 0 22px; color:var(--muted); font-size:17px; max-width:720px; }
+  ol.list li { margin-top:8px; } ol.list strong { color:var(--ink); font-weight:600; }
+  .q { display:flex; gap:20px; padding:18px 0; border-top:1px solid var(--line); }
+  .q .n { flex:none; width:36px; color:var(--brand-dark); font-weight:700; font-size:20px; }
+  .q h3 { font-size:18px; font-weight:600; } .q p { color:var(--muted); font-size:16px; }
+  .gate { margin-top:6px; font-size:15px; color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:16px; margin-top:8px; }
+  th, td { text-align:left; padding:12px 0; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:14px; font-weight:500; border-bottom-color:var(--ink); }
   td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; }
-  tr:last-child td { border-bottom:none; font-weight:700; background:#FAFCFB; }
-  footer { background:#fff; border-top:1px solid var(--line); padding:14px 28px; display:flex; align-items:center; gap:12px; }
-  .dots { display:flex; gap:7px; margin:0 auto; }
-  .dots button { width:10px; height:10px; border-radius:50%; border:none; background:var(--line); cursor:pointer; padding:0; }
-  .dots button.on { background:var(--brand); transform:scale(1.25); }
-  .btn { font:600 16px/1 inherit; font-family:inherit; border:none; border-radius:10px; padding:13px 24px; cursor:pointer; }
-  .next { background:var(--brand); color:#fff; } .next:hover { background:var(--brand-dark); }
-  .back { background:#fff; color:var(--ink); border:1px solid var(--line); } .back:hover { border-color:var(--brand); }
+  tr:last-child td { border-bottom:none; font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:14px 32px; display:flex; align-items:center; gap:12px; }
+  .dots { display:flex; gap:8px; margin:0 auto; }
+  .dots button { width:8px; height:8px; border-radius:50%; border:none; background:var(--line); cursor:pointer; padding:0; }
+  .dots button.on { background:var(--brand); }
+  .btn { font:600 16px/1 inherit; font-family:inherit; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .next { background:var(--brand-dark); color:#fff; } .next:hover { background:#17766d; }
+  .back { background:#fff; color:var(--ink); border:1px solid var(--line); } .back:hover { border-color:var(--ink); }
   .btn:disabled { opacity:.35; cursor:default; }
-  @media (max-width:640px){ h1{font-size:30px;} h2{font-size:26px;} .dots{display:none;} .step{padding:28px 18px 16px;} .footer-space{flex:1;} }
+  @media (max-width:640px){ h1{font-size:30px;} h2{font-size:26px;} .dots{display:none;} .step{padding:32px 20px 16px;} }
 </style>
 </head>
 <body>
@@ -67,42 +62,42 @@
 <main id="main">
 
 <section class="step">
-  <div class="kicker">Walkthrough</div>
+  <div class="kicker">2027 product plan</div>
   <h1>Solidifying our trust infrastructure through data and Super Intelligence</h1>
   <p class="lead">Today most customers use us to check who someone is. In 2027 we want them to use us for the whole job: know who they are dealing with, understand the risk, make the decision and stay compliant.</p>
   <div class="cards">
-    <div class="card"><span class="pill">Keep</span><h3>Identity verification</h3><p>It stays our entry point. We are not walking away from it.</p></div>
-    <div class="card"><span class="pill">Add</span><h3>Risk, decisions and compliance</h3><p>More value on top of the same identity foundation.</p></div>
-    <div class="card"><span class="pill">Aim</span><h3>More recurring revenue</h3><p>Earn more from each customer, not just per check.</p></div>
+    <div class="card"><h3>Identity verification</h3><p>It stays our entry point. We are not walking away from it.</p></div>
+    <div class="card"><h3>Risk, decisions and compliance</h3><p>More value on top of the same identity foundation.</p></div>
+    <div class="card"><h3>More recurring revenue</h3><p>Earn more from each customer, not just per check.</p></div>
   </div>
-  <div class="warn"><b>Status:</b> this is a proposed direction for leadership to align on. Milestones and metrics are proposals, not approved commitments or forecasts.</div>
+  <div class="fine"><b>Status:</b> this is a proposed direction for leadership to align on. Milestones and metrics are proposals, not approved commitments or forecasts.</div>
 </section>
 
 <section class="step">
-  <div class="kicker">Step 1 of 8 · What customers buy</div>
+  <div class="kicker">What customers buy</div>
   <h2>Three business pillars</h2>
   <p class="lead">Customers can buy one pillar or combine them. They never have to buy everything.</p>
   <div class="cards">
-    <div class="card hl"><span class="pill">Pillar 1</span><h3>Identity Verification</h3><p>Prove someone or something is real. KYC, KYB, biometrics and background checks.</p></div>
-    <div class="card hl"><span class="pill">Pillar 2</span><h3>Risk Intelligence</h3><p>Understand exposure. Fraud, credit decisioning, counterparty risk, risk scoring and device intelligence.</p></div>
-    <div class="card hl"><span class="pill">Pillar 3</span><h3>Compliance</h3><p>Meet obligations. AML screening, transaction monitoring, regulatory intelligence and a compliance tracker.</p></div>
+    <div class="card"><h3>Identity Verification</h3><p>Prove someone or something is real. KYC, KYB, biometrics and background checks.</p></div>
+    <div class="card"><h3>Risk Intelligence</h3><p>Understand exposure. Fraud, credit decisioning, counterparty risk, risk scoring and device intelligence.</p></div>
+    <div class="card"><h3>Compliance</h3><p>Meet obligations. AML screening, transaction monitoring, regulatory intelligence and a compliance tracker.</p></div>
   </div>
   <div class="note">We support compliance outcomes. We do not guarantee that a customer is compliant.</div>
 </section>
 
 <section class="step">
-  <div class="kicker">Step 2 of 8 · How value is delivered</div>
+  <div class="kicker">How value is delivered</div>
   <h2>Two engines power every pillar</h2>
   <p class="lead">One engine thinks. The other decides by the customer's own rules.</p>
   <div class="cards">
-    <div class="card"><span class="pill">Engine</span><h3>Sandra SI</h3><p>Reads the evidence and produces scores, insights, investigations and recommendations. External AI agents can use approved tools through the MCP Server.</p></div>
-    <div class="card"><span class="pill">Engine</span><h3>Rulebook</h3><p>Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and can be tested before going live.</p></div>
+    <div class="card"><h3>Sandra SI</h3><p>Reads the evidence and produces scores, insights, investigations and recommendations. External AI agents can use approved tools through the MCP Server.</p></div>
+    <div class="card"><h3>Rulebook</h3><p>Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and can be tested before going live.</p></div>
   </div>
   <div class="note"><b>The rule of thumb:</b> Sandra says what the evidence suggests. Rulebook applies approved policy. Sandra can recommend a change but never quietly overrides a rule.</div>
 </section>
 
 <section class="step">
-  <div class="kicker">Step 3 of 8 · What Prembly knows</div>
+  <div class="kicker">What Prembly knows</div>
   <h2>One shared data foundation</h2>
   <p class="lead">All three pillars and both engines draw on the same building blocks, so we build each one once.</p>
   <div class="cards">
@@ -119,7 +114,7 @@
 </section>
 
 <section class="step">
-  <div class="kicker">Step 4 of 8 · How it works</div>
+  <div class="kicker">How it works</div>
   <h2>The Trust Loop</h2>
   <div class="flow"><span>Verify</span><em>→</em><span>Assess</span><em>→</em><span>Decide</span><em>→</em><span>Monitor</span><em>→</em><span>Respond</span><em>→</em><span>Learn</span></div>
   <p class="lead">Example: a digital bank onboarding a customer.</p>
@@ -135,7 +130,7 @@
 </section>
 
 <section class="step">
-  <div class="kicker">Step 5 of 8 · How customers reach it</div>
+  <div class="kicker">How customers reach it</div>
   <h2>Four ways in, one platform</h2>
   <p class="lead">Same capabilities, same permissions, same pricing and audit trail in every channel.</p>
   <div class="cards">
@@ -147,7 +142,7 @@
 </section>
 
 <section class="step">
-  <div class="kicker">Step 6 of 8 · How we make money</div>
+  <div class="kicker">How we make money</div>
   <h2>Land with verification, then expand</h2>
   <p class="lead">Start with identity checks, then add fraud signals, automated decisions, monitoring and AI as the customer's needs grow.</p>
   <div class="cards">
@@ -165,11 +160,11 @@
     <tr><td>Plus fraud, AML, monitoring, decisions, credit, AI and a platform plan</td><td class="r">$30,000</td></tr>
     <tr><td>Revenue vs verification only</td><td class="r">3.0×</td></tr>
   </table>
-  <div class="warn">Prices and volumes here are hypothetical. They are not approved rates, forecasts or margins. Every product needs a defined cost to serve and margin before it launches. We sell access, intelligence and automation, not raw personal data.</div>
+  <div class="fine">Prices and volumes here are hypothetical. They are not approved rates, forecasts or margins. Every product needs a defined cost to serve and margin before it launches. We sell access, intelligence and automation, not raw personal data.</div>
 </section>
 
 <section class="step">
-  <div class="kicker">Step 7 of 8 · The 2027 roadmap</div>
+  <div class="kicker">The 2027 roadmap</div>
   <h2>Four quarters, each with a gate</h2>
   <p class="lead">We only move on when the gate is met. Dates are planning assumptions to confirm in Q1.</p>
   <div class="q"><div class="n">Q1</div><div><h3>Establish the foundation</h3><p>List every product and map it to the pillars. Set shared standards for identity, events, audit and metering. Pick design partners. Baseline reliability and revenue.</p><div class="gate">Gate: inventory, architecture, backlog, baseline and committed design partners.</div></div></div>
@@ -179,7 +174,7 @@
 </section>
 
 <section class="step">
-  <div class="kicker">Step 8 of 8 · Measures and guardrails</div>
+  <div class="kicker">Measures and guardrails</div>
   <h2>How we know it is working, and the lines we hold</h2>
   <div class="note" style="margin-top:0"><b>North star (proposed):</b> institutions each month completing at least two different trust workflows in production. Setting up or testing does not count.</div>
   <div class="cards" style="margin-top:14px">
