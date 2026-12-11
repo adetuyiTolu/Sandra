@@ -159,6 +159,13 @@
     .north { border-radius:12px; }
     .ms { gap:12px; } .m { background:#fff; border:1px solid #e3ebea; border-radius:10px; padding:clamp(8px,1.5vh,12px) 14px; box-shadow:0 1px 2px rgba(23,118,109,.04),0 4px 12px rgba(23,118,109,.05); }
   }
+  @media (min-width:901px){
+    .a2slide:not(.s5):not(.sx) .a2row, .a2slide:not(.s5):not(.sx) .a2gap { grid-template-columns:212px 1fr; gap:14px; } .a2slide:not(.s5):not(.sx) .a2t { font-size:12.5px; }
+    .a2slide:not(.s5):not(.sx) .a2lab { display:grid; grid-template-columns:40px 1fr; column-gap:14px; align-items:center; }
+    .a2slide:not(.s5):not(.sx) .a2lab .a2n { grid-row:1 / span 2; width:40px; height:40px; border-radius:10px; background:#e8f6f4; color:#17766d; font-size:14px; display:flex; align-items:center; justify-content:center; }
+    .a2slide:not(.s5):not(.sx) .a2lab .a2nm { margin:0; align-self:end; }
+    .a2slide:not(.s5):not(.sx) .a2lab span { align-self:start; margin:2px 0 0; }
+  }
   @media (max-width:900px){
     .step.title0.on { grid-template-columns:1fr; }
     .t0r { padding:28px 24px 44px; } .t0t:nth-child(even) { transform:none; }
