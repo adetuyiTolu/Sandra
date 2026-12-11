@@ -173,6 +173,10 @@
   .pils.p2 .pil .pl { margin-bottom:8px; }
   .pils.p2 + .base.thin { margin-top:clamp(8px,1.6vh,16px); }
   .pils.p2 ~ .note { max-width:none; margin-top:clamp(8px,1.6vh,16px); padding-top:10px; }
+  .sect .pil { padding-top:12px; } .sect .pil .pl { margin-bottom:6px; font-size:15.5px; }
+  .sect .pts li { font-size:14.5px; padding:clamp(3px,.6vh,6px) 0; }
+  .sect .note { max-width:none; margin-top:clamp(8px,1.6vh,14px); padding-top:10px; font-size:16px; }
+  .sect .fine { margin-top:8px; max-width:none; }
   .dir.r3 { grid-template-rows:repeat(3,auto); }
   .dr.hl b { color:var(--brand-dark); }
   .pils { display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; margin-top:6px; }
@@ -434,6 +438,19 @@
     <div class="ch"><h3>Enterprise deployment</h3><p>Dedicated or private setups when security or residency demands it, from standard options.</p></div>
   </div>
   <div class="onep"><b>One platform</b><span>Same capabilities, permissions, pricing and audit trail in every channel.</span></div>
+</section>
+
+<section class="step wide sect">
+  <div class="kicker">Sector adaptation</div>
+  <h2>One platform, many sectors</h2>
+  <p class="lead">A new sector is configuration on the shared foundation, not a new product.</p>
+  <div class="pils">
+    <div class="pil"><span class="pn">Reused as is</span><h3>The shared core</h3><p class="pl">Built once, used by every sector.</p><ul class="pts"><li>Trust objects: person, business, asset, transaction, relationship, event</li><li>Shared capabilities: verify, screen, monitor, investigate, decide, report</li><li>Sandra SI and Rulebook</li><li>Shared data infrastructure and control layer</li></ul></div>
+    <div class="pil"><span class="pn">Set up per sector</span><h3>Versioned config</h3><p class="pl">Configured, not rebuilt.</p><ul class="pts"><li>Sector labels and vocabulary</li><li>Navigation and profile fields</li><li>Dashboard cards and workflow templates</li><li>Sandra prompts and jurisdiction policy packs</li></ul></div>
+    <div class="pil"><span class="pn">The result</span><h3>Sector workspaces</h3><p class="pl">Each customer sees its own language.</p><ul class="pts"><li><b>Banks:</b> Customers, Transactions, AML, Cases</li><li><b>Insurance:</b> Policyholders, Claims, Assets, Cases</li><li><b>Logistics:</b> Drivers, Shipments, Incidents, Cases</li></ul></div>
+  </div>
+  <div class="note"><b>The expansion test:</b> a new sector must improve the shared platform. It must not need its own identity, policy or investigation systems.</div>
+  <p class="fine">42 sector profiles are mapped. Delivery starts with a few: banks, fintechs, and credit and lending, each checked for readiness workflow by workflow.</p>
 </section>
 
 <section class="step wide">
