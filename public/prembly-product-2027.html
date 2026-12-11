@@ -84,6 +84,19 @@
   .ag .t b { display:block; font-size:17.5px; font-weight:600; color:var(--ink); }
   .ag .t em { display:block; font-style:normal; font-size:15px; color:var(--muted); line-height:1.45; margin-top:1px; }
   .close { margin-top:clamp(10px,2.2vh,20px); color:var(--muted); font-size:15px; max-width:760px; }
+  .loop6 { display:grid; grid-template-columns:repeat(6,1fr); gap:0 14px; margin-top:clamp(14px,3vh,28px); }
+  .st { position:relative; border-top:2px solid var(--brand); padding-top:16px; }
+  .st::before { content:""; position:absolute; left:0; top:-7px; width:12px; height:12px; border-radius:50%; background:var(--brand-dark); border:2px solid #fff; box-sizing:content-box; margin-left:-1px; }
+  .st .num { display:none; }
+  .st h3 { font-size:18px; font-weight:600; margin-bottom:4px; }
+  .st p { color:var(--muted); font-size:14.5px; line-height:1.45; }
+  .backloop { position:relative; height:30px; margin:14px calc((100% - 70px)/6 - 5px) 0 5px; border:1.5px solid var(--brand); border-top:none; border-radius:0 0 12px 12px; }
+  .backloop::before { content:""; position:absolute; left:-8.5px; top:-9px; border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:9px solid var(--brand); }
+  .backloop span { position:absolute; left:50%; bottom:-11px; transform:translateX(-50%); background:#fff; padding:0 12px; font-size:13.5px; color:var(--brand-dark); font-weight:600; white-space:nowrap; }
+  .cards.c3.g .card { display:flex; flex-direction:column; }
+  .cards.c3.g .card ul { flex:1; }
+  .cards.g .hard { margin-top:14px; padding:12px 14px; background:#17766d; color:#fff; border-radius:8px; font-size:14.5px; line-height:1.45; }
+  .cards.g .hard b { display:block; font-size:11.5px; letter-spacing:.07em; text-transform:uppercase; color:rgba(255,255,255,.75); font-weight:600; margin-bottom:2px; }
   .cards.g ul { list-style:none; color:var(--muted); font-size:14.5px; line-height:1.5; margin-top:4px; }
   .cards.g li { padding-left:14px; position:relative; margin-top:6px; }
   .cards.g li::before { content:""; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--brand-dark); }
@@ -102,6 +115,11 @@
     .layer .body { padding-left:40px; }
     .ck.two { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; }
     .tiles.t6 { grid-template-columns:repeat(3,1fr); } .tiles.t8 { grid-template-columns:repeat(4,1fr); }
+    .loop6 { grid-template-columns:repeat(3,1fr); gap:22px 18px; }
+    .backloop { height:auto; margin:18px 0 0; border:none; border-radius:0; }
+    .backloop::before { display:none; }
+    .backloop span { position:static; transform:none; padding:0; background:none; white-space:normal; font-size:15px; }
+    .backloop span::before { content:"↻ "; }
     .cards.c4 { grid-template-columns:repeat(2,1fr); }
     .steps { grid-template-columns:repeat(2,1fr); gap:14px 20px; }
   }
@@ -118,6 +136,10 @@
     h1 { font-size:28px; } h2 { font-size:25px; }
     .lead { font-size:17px; margin-bottom:16px; }
     .cards.c3, .cards.c2, .phases, .steps { grid-template-columns:1fr; }
+    .loop6 { grid-template-columns:1fr; gap:0; margin-left:6px; border-left:2px solid var(--brand); }
+    .st { border-top:none; padding:0 0 18px 22px; }
+    .st::before { left:-8px; top:3px; }
+    .st:last-child { padding-bottom:0; }
     .cards.c4 { grid-template-columns:1fr; }
     .flow { font-size:18px; line-height:1.9; } .flow em { margin:0 5px; }
     ol.list { margin-left:18px; font-size:16px; }
@@ -219,18 +241,19 @@
   <div class="note">A shared control layer sits underneath: permissions, consent, audit logs, metering and billing.</div>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">How it works</div>
   <h2>The Trust Loop</h2>
-  <div class="flow"><span>Verify</span><em>→</em><span>Assess</span><em>→</em><span>Decide</span><em>→</em><span>Monitor</span><em>→</em><span>Respond</span><em>→</em><span>Learn</span></div>
   <p class="lead">Example: a digital bank onboarding a customer.</p>
-  <ol class="list">
-    <li><strong>Verify.</strong> KYC or biometrics confirm the applicant against real sources.</li>
-    <li><strong>Assess.</strong> Fraud, graph and device signals feed a risk assessment from Sandra.</li>
-    <li><strong>Decide.</strong> AML screening runs, then Rulebook applies the bank's policy: approve, decline or review.</li>
-    <li><strong>Monitor.</strong> Transactions and risk changes trigger alerts, and Sandra helps analysts work cases.</li>
-    <li><strong>Learn.</strong> Confirmed outcomes improve records and models, within data rights.</li>
-  </ol>
+  <div class="loop6">
+      <div class="st"><span class="num">1</span><h3>Verify</h3><p>KYC or biometrics confirm the applicant against real sources.</p></div>
+      <div class="st"><span class="num">2</span><h3>Assess</h3><p>Fraud, graph and device signals feed a risk assessment from Sandra SI.</p></div>
+      <div class="st"><span class="num">3</span><h3>Decide</h3><p>AML screening runs, then Rulebook applies the bank's policy: approve, decline or review.</p></div>
+      <div class="st"><span class="num">4</span><h3>Monitor</h3><p>Transactions and risk changes trigger screening and alerts.</p></div>
+      <div class="st"><span class="num">5</span><h3>Respond</h3><p>Sandra SI helps analysts investigate and resolve cases.</p></div>
+      <div class="st"><span class="num">6</span><h3>Learn</h3><p>Confirmed outcomes improve records and models, within data rights.</p></div>
+  </div>
+  <div class="backloop"><span>What we learn improves the next verification</span></div>
   <div class="note">The loop turns one billable check into continuing value for the customer.</div>
 </section>
 
@@ -303,11 +326,14 @@
   <p class="lead">Governance is a prerequisite, not a later feature.</p>
   <div class="cards c3 g">
     <div class="card"><h3>Data governance</h3>
-      <ul><li>Purpose limitation and documented source rights</li><li>Lawful collection, retention and deletion</li><li>Access logging and tenant isolation</li><li>Accurate provenance and correction</li><li>Fraud Bank and Trust Graph separate suspected from confirmed signals and support disputes</li><li>Never assume data can be shared across institutions or used to train models</li></ul></div>
+      <ul><li>Purpose limits and documented source rights</li><li>Lawful collection, retention and deletion</li><li>Access logging and tenant isolation</li><li>Provenance on every record, and disputes for Fraud Bank and Trust Graph signals</li></ul>
+      <div class="hard"><b>Hard line</b>Never assume data can be shared across institutions or used to train models.</div></div>
     <div class="card"><h3>AI and credit decisions</h3>
-      <ul><li>Model evaluation, drift and bias monitoring</li><li>Evidence grounded explanations</li><li>Restricted tool execution and policy versioning</li><li>Human review where it matters</li><li>Legal and compliance validate jurisdiction rules before release</li><li>Never present an AI inference as authoritative fact</li></ul></div>
+      <ul><li>Model evaluation, drift and bias monitoring</li><li>Evidence grounded explanations</li><li>Restricted tool execution and policy versioning</li><li>Human review, and legal sign off on jurisdiction rules</li></ul>
+      <div class="hard"><b>Hard line</b>Never present an AI inference as authoritative fact.</div></div>
     <div class="card"><h3>Stay modular</h3>
-      <ul><li>No unrelated cybersecurity categories just to enter a market</li><li>Not every request depends on Sandra SI</li><li>No duplicate policy engines inside products</li><li>No exposing raw restricted data</li><li>No custom variants without a repeatable product reason</li></ul></div>
+      <ul><li>No unrelated cybersecurity categories</li><li>Not every request depends on Sandra SI</li><li>No duplicate policy engines inside products</li><li>No exposing raw restricted data</li></ul>
+      <div class="hard"><b>Hard line</b>No custom variants without a repeatable product reason.</div></div>
   </div>
 </section>
 
