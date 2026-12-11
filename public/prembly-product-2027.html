@@ -104,6 +104,10 @@
   .a2d4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
   .a2d { border:1px solid var(--brand); border-radius:6px; display:flex; align-items:center; gap:10px; padding:0 12px; min-height:clamp(30px,5vh,40px); font-size:13px; font-weight:600; color:var(--brand-dark); line-height:1.2; }
   .a2d .ic { font-size:19px; }
+  .s5 .lead { margin-bottom:clamp(8px,1.8vh,16px); } .s5 .conn { height:clamp(26px,4.2vh,36px); }
+  .s5 .eng2 { padding:clamp(10px,1.8vh,16px) 20px; } .s5 .eng2 p { font-size:14.5px; line-height:1.45; }
+  .s5 .note { max-width:none; margin-top:clamp(8px,1.8vh,16px); padding-top:10px; font-size:15.5px; }
+  .a2d4.sd .a2d { background:#e8f6f4; border-color:#e8f6f4; min-height:clamp(34px,5.6vh,44px); }
   .sx .a2tiles5 { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
   .sx .a2t { min-height:clamp(60px,10.5vh,84px); }
   .sx .a2t small { display:block; font-weight:400; font-size:12px; color:var(--muted); }
@@ -215,7 +219,7 @@
   .pil .pl { font-size:17px; color:var(--ink); margin-bottom:14px; }
 
   .engs { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .eng2 { background:#17766d; color:#fff; border-radius:8px; padding:clamp(12px,2.2vh,18px) 20px; }
+  .eng2 { position:relative; background:#17766d; color:#fff; border-radius:8px; padding:clamp(12px,2.2vh,18px) 20px; }
   .eng2 h3 { font-size:20px; font-weight:700; } .eng2 em { display:block; font-style:normal; font-size:13px; color:rgba(255,255,255,.75); margin:1px 0 8px; }
   .eng2 p { font-size:15px; line-height:1.5; color:rgba(255,255,255,.94); }
   .conn { position:relative; height:clamp(30px,5vh,44px); }
@@ -389,16 +393,16 @@
   <p class="fine">We support compliance outcomes. We do not guarantee that a customer is compliant.</p>
 </section>
 
-<section class="step wide">
+<section class="step wide s5">
   <div class="kicker">Engines and data</div>
   <h2>Two engines, one shared data infrastructure</h2>
   <p class="lead">Two engines power every pillar. Both run on the same data foundation.</p>
   <div class="engs">
-    <div class="eng2"><h3>Sandra SI</h3><em>Intelligence engine</em><p>Reads the evidence and produces scores, insights, investigations and recommendations. External agents use approved tools through the MCP Server.</p></div>
-    <div class="eng2"><h3>Rulebook</h3><em>Policy and decision engine</em><p>Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and testable.</p></div>
+    <div class="eng2"><span class="a2b"><svg class="ic"><use href="#i-BrainCircuit"/></svg></span><h3>Sandra SI</h3><em>Intelligence engine</em><p>Reads the evidence and produces scores, insights, investigations and recommendations. External agents use approved tools through the MCP Server.</p></div>
+    <div class="eng2"><span class="a2b"><svg class="ic"><use href="#i-BookOpen"/></svg></span><h3>Rulebook</h3><em>Policy and decision engine</em><p>Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and testable.</p></div>
   </div>
   <div class="conn"><i></i><i></i><span>both draw on the same data</span></div>
-  <div class="base"><div class="bh"><h3>Shared data infrastructure</h3><em>What Prembly knows</em></div><div class="tags"><span>Trust Graph</span><span>Customer 360</span><span>Vault</span><span>OSINT</span><span>Govt Database</span><span>Fraud Bank</span><span>Entity Resolution</span><span>Enterprise Data Network</span></div></div>
+  <div class="base"><div class="bh"><h3>Shared data infrastructure</h3><em>What Prembly knows</em></div><div class="a2d4 sd"><div class="a2d"><svg class="ic"><use href="#i-Network"/></svg><span>Trust Graph</span></div><div class="a2d"><svg class="ic"><use href="#i-Users"/></svg><span>Customer 360</span></div><div class="a2d"><svg class="ic"><use href="#i-Shield"/></svg><span>Vault</span></div><div class="a2d"><svg class="ic"><use href="#i-Globe"/></svg><span>OSINT</span></div><div class="a2d"><svg class="ic"><use href="#i-Landmark"/></svg><span>Govt Database</span></div><div class="a2d"><svg class="ic"><use href="#i-Database"/></svg><span>Fraud Bank</span></div><div class="a2d"><svg class="ic"><use href="#i-Combine"/></svg><span>Entity Resolution</span></div><div class="a2d"><svg class="ic"><use href="#i-Cloud"/></svg><span>Enterprise Data Network</span></div></div></div>
   <div class="note"><b>The rule of thumb:</b> Sandra says what the evidence suggests. Rulebook applies approved policy. Sandra can recommend a change but never quietly overrides a rule.</div>
 </section>
 
