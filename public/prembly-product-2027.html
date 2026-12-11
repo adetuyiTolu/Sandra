@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prembly Product Plan 2027</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#0C1210; --card:#131E1B; --elev:#1A2825; --white:#E8EEEC; --mid:#8FA8A1;
+    --light:#5D7A73; --rule:rgba(255,255,255,0.08); --accent:#2DD4BF; --warn:#F5B84B;
+  }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--white); font:400 16px/1.55 'IBM Plex Sans',system-ui,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:56px 32px 96px; }
+  .eyebrow { font:500 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  h1 { font:700 44px/1.1 Georgia,'Playfair Display',serif; margin:14px 0 16px; }
+  h2 { font:700 26px/1.2 Georgia,serif; margin:0 0 6px; }
+  .lede { color:var(--mid); max-width:720px; font-size:18px; }
+  section { margin-top:64px; padding-top:32px; border-top:1px solid var(--rule); }
+  .sub { color:var(--mid); margin-bottom:24px; max-width:720px; }
+  .draft { display:inline-block; margin-top:20px; padding:6px 12px; border:1px solid var(--warn); color:var(--warn);
+           font:500 12px/1 ui-monospace,monospace; letter-spacing:.06em; border-radius:4px; }
+  .grid { display:grid; gap:16px; }
+  .g3 { grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); }
+  .g4 { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:22px; }
+  .card h3 { font-size:18px; margin-bottom:4px; }
+  .tag { font:500 11px/1 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; display:block; }
+  .card p, .card li { color:var(--mid); font-size:14.5px; }
+  .card ul { padding-left:18px; margin-top:8px; }
+  .card li { margin-top:4px; }
+  .q { background:var(--elev); }
+  .q .tag { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th { font:500 11px/1 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--light); }
+  td:first-child { color:var(--white); font-weight:500; white-space:nowrap; }
+  td { color:var(--mid); }
+  .risk td:first-child { white-space:normal; }
+  nav { position:sticky; top:0; background:rgba(12,18,16,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--rule); z-index:5; }
+  nav div { max-width:1040px; margin:0 auto; padding:12px 32px; display:flex; gap:22px; flex-wrap:wrap; }
+  nav a { color:var(--mid); text-decoration:none; font-size:13px; }
+  nav a:hover { color:var(--accent); }
+  .foot { margin-top:64px; color:var(--light); font-size:13px; }
+  @media (max-width:640px){ h1{font-size:32px;} .wrap{padding:36px 20px 72px;} td:first-child{white-space:normal;} }
+</style>
+</head>
+<body>
+<nav><div>
+  <a href="#why">Why 2027</a><a href="#bets">Product bets</a><a href="#roadmap">Quarterly roadmap</a>
+  <a href="#principles">Principles</a><a href="#metrics">Success measures</a><a href="#risks">Risks</a><a href="#open">Open decisions</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="eyebrow">Prembly · Product Plan</div>
+  <h1>Product 2027</h1>
+  <p class="lede">What we build, in what order, and what we deliberately leave alone. It follows the expansion plan: package what already exists, then invest engineering only where it compounds.</p>
+  <span class="draft">DRAFT · targets and owners still to be filled in</span>
+
+  <section id="why">
+    <h2>Why 2027 is a packaging year, then a platform year</h2>
+    <p class="sub">The expansion plan is clear that the core product is already built and sector agnostic. 2027 product work should support that, not fight it.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Starting point</span><h3>Core is built</h3>
+        <p>KYC, KYB, AML screening, background checks, FraudBank, fraud monitoring and workflows are live in Sandra today.</p></div>
+      <div class="card"><span class="tag">Forcing function</span><h3>Regulation</h3>
+        <p>The CBN Baseline Standards push banks toward fewer, more complete compliance vendors. That favours a consolidated platform.</p></div>
+      <div class="card"><span class="tag">The gap</span><h3>Packaging and network</h3>
+        <p>Sector solutions, consortium sharing and a cross sector graph are the missing layers. They need product work, not new verification primitives.</p></div>
+    </div>
+  </section>
+
+  <section id="bets">
+    <h2>Three product bets</h2>
+    <p class="sub">Taken from the three flagship products in the expansion plan. Each gets a 2027 outcome, not just a name.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Bet 1</span><h3>Compliance OS</h3>
+        <p>One API and one dashboard for KYC, KYB, AML, sanctions, onboarding, audit and reporting.</p>
+        <ul><li>Unified case view across verification, AML and fraud</li><li>Audit trail and regulator ready reporting</li><li>Rule, threshold and workflow configuration without engineers</li></ul></div>
+      <div class="card"><span class="tag">Bet 2</span><h3>Fraud Consortium Network</h3>
+        <p>Institutions contribute and consume fraud intelligence in a privacy compliant way, built on FraudBank.</p>
+        <ul><li>Contribution and consumption APIs</li><li>Consent, data sharing and governance controls</li><li>Member level hit reporting to prove value</li></ul></div>
+      <div class="card"><span class="tag">Bet 3</span><h3>Trust Graph</h3>
+        <p>A cross sector layer linking people, businesses, devices, transactions and risk signals.</p>
+        <ul><li>Entity resolution across existing verification data</li><li>Customer 360 backed by the graph</li><li>Start narrow: people and business links first</li></ul></div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2>Quarterly roadmap</h2>
+    <p class="sub">Sequenced to match the sector phases in the expansion plan. Treat themes as the commitment and items as proposals.</p>
+    <table>
+      <thead><tr><th>Quarter</th><th>Theme</th><th>Product focus</th><th>Exit signal</th></tr></thead>
+      <tbody>
+        <tr><td>Q1 2027</td><td>Consolidate</td><td>Unified case view, audit trail hardening, billing and usage reporting for enterprise accounts.</td><td>First banks running KYC, AML and fraud from one workspace.</td></tr>
+        <tr><td>Q2 2027</td><td>Package</td><td>Sector solutions for consumer goods, industrial and oil and gas built from KYB and background checks. Workflow templates per sector.</td><td>Two sector case studies live and referenceable.</td></tr>
+        <tr><td>Q3 2027</td><td>Connect</td><td>Fraud Consortium Network beta. Claims fraud intelligence for insurance on top of FraudBank.</td><td>Multiple institutions contributing and consuming signals.</td></tr>
+        <tr><td>Q4 2027</td><td>Compound</td><td>Trust Graph v1 behind Customer 360. Shareholder identity layer pilot for capital markets.</td><td>Graph lookups measurably improving decision quality.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="principles">
+    <h2>Product principles</h2>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card"><h3>Repackage first</h3><p>If a sector need can be met by templates and configuration, do that before writing new services.</p></div>
+      <div class="card"><h3>One platform</h3><p>No sector gets a forked codebase. Differences live in workflows, rules and copy.</p></div>
+      <div class="card"><h3>Prove value in product</h3><p>Every network feature shows the customer what it caught or saved.</p></div>
+      <div class="card"><h3>Privacy by design</h3><p>Data sharing needs consent and governance built in before any consortium launch.</p></div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <h2>Success measures</h2>
+    <p class="sub">Metrics to track. Targets are intentionally blank until finance and sales agree numbers.</p>
+    <table>
+      <thead><tr><th>Measure</th><th>Why it matters</th><th>2027 target</th></tr></thead>
+      <tbody>
+        <tr><td>Products per enterprise account</td><td>Shows Compliance OS consolidation is working.</td><td>TBD</td></tr>
+        <tr><td>Consortium member count</td><td>Network value compounds with membership.</td><td>TBD</td></tr>
+        <tr><td>Verification volume per client</td><td>Core transactional revenue driver.</td><td>TBD</td></tr>
+        <tr><td>Time to onboard a new sector client</td><td>Tests whether repackaging beats rebuilding.</td><td>TBD</td></tr>
+        <tr><td>Fraud caught via network signals</td><td>Proves the consortium to buyers.</td><td>TBD</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="risks">
+    <h2>Risks</h2>
+    <table class="risk" style="margin-top:20px">
+      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Consortium cold start: little value until enough members join</td><td>Seed with a small founding group of banks and share anonymised hit data early.</td></tr>
+        <tr><td>Data sharing and privacy regulation</td><td>Legal review and consent model before beta, not after.</td></tr>
+        <tr><td>Sector requests pull engineering into one off builds</td><td>Hold the repackage first rule and review exceptions monthly.</td></tr>
+        <tr><td>Trust Graph scope creep</td><td>Ship people and business links first, add devices and transactions later.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="open">
+    <h2>Open decisions</h2>
+    <p class="sub">Things this draft cannot settle on its own.</p>
+    <div class="grid g3">
+      <div class="card q"><span class="tag">Decide</span><h3>Engineering capacity</h3><p>Is the team sized to run Compliance OS, the consortium and the graph in parallel, or do we stagger them?</p></div>
+      <div class="card q"><span class="tag">Decide</span><h3>Market scope</h3><p>Does 2027 product work serve Nigeria only, or the emerging market plan too? That changes data residency and localisation work.</p></div>
+      <div class="card q"><span class="tag">Decide</span><h3>Owners and targets</h3><p>Each bet needs a named owner and a number before this is a plan rather than a direction.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">Built from the Prembly Strategic Expansion Plan. Update this page as targets and owners are agreed.</p>
+</div>
+</body>
+</html>

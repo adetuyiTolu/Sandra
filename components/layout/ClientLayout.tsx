@@ -8,7 +8,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   
   // The expansion-plan presentations should take up the full screen
-  if (pathname === "/expansion-plan" || pathname === "/emerging-market-expansion-plan") {
+  if (pathname === "/expansion-plan" || pathname === "/emerging-market-expansion-plan" || pathname === "/product-2027") {
     return <main className="flex-1 w-full h-full">{children}</main>
   }
 
