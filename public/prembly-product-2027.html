@@ -29,7 +29,6 @@
   .phase { border-top:1px solid var(--line); padding:clamp(10px,2vh,16px) 0; }
   .phase .n { color:var(--brand-dark); font-weight:700; font-size:15px; }
   .phase h3 { font-size:18px; font-weight:600; margin:2px 0 4px; } .phase p { color:var(--muted); font-size:15.5px; line-height:1.5; }
-  .phase .gate { margin-top:6px; font-size:14.5px; color:var(--ink); }
   .card { padding:clamp(10px,2vh,16px) 0; border-top:1px solid var(--line); }
   .card h3 { font-size:18px; font-weight:600; margin-bottom:4px; }
   .card p { color:var(--muted); font-size:15.5px; line-height:1.5; }
@@ -42,7 +41,6 @@
   .q { display:flex; gap:20px; padding:clamp(8px,1.8vh,14px) 0; border-top:1px solid var(--line); }
   .q .n { flex:none; width:36px; color:var(--brand-dark); font-weight:700; font-size:20px; }
   .q h3 { font-size:18px; font-weight:600; } .q p { color:var(--muted); font-size:16px; }
-  .gate { margin-top:6px; font-size:15px; color:var(--ink); }
   table { width:100%; border-collapse:collapse; font-size:16px; margin-top:8px; }
   th, td { text-align:left; padding:10px 0; border-bottom:1px solid var(--line); }
   th { color:var(--muted); font-size:14px; font-weight:500; border-bottom-color:var(--ink); }
@@ -77,6 +75,15 @@
   .box.eng { background:#17766d; border-color:#17766d; color:#fff; }
   .box.eng h3 em { color:rgba(255,255,255,.75); }
   .box.eng .ck { color:rgba(255,255,255,.92); } .box.eng .ck li::before { border-color:#fff; }
+  .agrees { border-top:1px solid var(--line); }
+  .ag { all:unset; box-sizing:border-box; display:flex; gap:16px; align-items:flex-start; width:100%; padding:clamp(7px,1.5vh,14px) 0; border-bottom:1px solid var(--line); cursor:pointer; }
+  .ag:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .ag .box { flex:none; width:24px; height:24px; margin-top:1px; border:1.5px solid #9CA3AF; border-radius:6px; position:relative; background:#fff; transition:background .15s,border-color .15s; }
+  .ag[aria-checked="true"] .box { background:var(--brand-dark); border-color:var(--brand-dark); }
+  .ag[aria-checked="true"] .box::after { content:""; position:absolute; left:8px; top:3px; width:6px; height:12px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(40deg); }
+  .ag .t b { display:block; font-size:17.5px; font-weight:600; color:var(--ink); }
+  .ag .t em { display:block; font-style:normal; font-size:15px; color:var(--muted); line-height:1.45; margin-top:1px; }
+  .close { margin-top:clamp(10px,2.2vh,20px); color:var(--muted); font-size:15px; max-width:760px; }
   .cards.g ul { list-style:none; color:var(--muted); font-size:14.5px; line-height:1.5; margin-top:4px; }
   .cards.g li { padding-left:14px; position:relative; margin-top:6px; }
   .cards.g li::before { content:""; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--brand-dark); }
@@ -264,13 +271,13 @@
 
 <section class="step">
   <div class="kicker">The 2027 roadmap</div>
-  <h2>Four phases, each with a gate</h2>
-  <p class="lead">We move on only when the gate is met. Order matters more than exact dates.</p>
+  <h2>Four key things we need to do</h2>
+  <p class="lead">The order matters more than exact dates.</p>
   <div class="phases">
-    <div class="phase"><div class="n">First</div><h3>Establish the foundation</h3><p>Map every product to the pillars, set shared standards, pick design partners, baseline the numbers.</p><div class="gate">Gate: baseline and committed design partners.</div></div>
-    <div class="phase"><div class="n">Second</div><h3>Integrate and productize</h3><p>Ship one joined up onboarding and risk workflow. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra.</p><div class="gate">Gate: reliable, reproducible, valuable to pilots.</div></div>
-    <div class="phase"><div class="n">Third</div><h3>Extend across the lifecycle</h3><p>Grow monitoring and AML cases. Pilot Trust Graph, Fraud Bank enrichment and credit decisioning.</p><div class="gate">Gate: measurable value and viable cost to serve.</div></div>
-    <div class="phase"><div class="n">Fourth</div><h3>Scale what works</h3><p>Generalize what proved out, sell Sandra and Rulebook on their own, retire weak products, plan 2028.</p><div class="gate">Gate: repeatable sales and a measured 2028 plan.</div></div>
+    <div class="phase"><div class="n">First</div><h3>Establish the foundation</h3><p>Map every product to the pillars, set shared standards, pick design partners, baseline the numbers.</p></div>
+    <div class="phase"><div class="n">Second</div><h3>Integrate and productize</h3><p>Ship one joined up onboarding and risk workflow. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra.</p></div>
+    <div class="phase"><div class="n">Third</div><h3>Extend across the lifecycle</h3><p>Grow monitoring and AML cases. Pilot Trust Graph, Fraud Bank enrichment and credit decisioning.</p></div>
+    <div class="phase"><div class="n">Fourth</div><h3>Scale what works</h3><p>Generalize what proved out, sell Sandra and Rulebook on their own, retire weak products, plan 2028.</p></div>
   </div>
 </section>
 
@@ -305,13 +312,16 @@
 </section>
 
 <section class="step">
-  <div class="kicker">What happens next</div>
-  <h2>Review to agree</h2>
-  <div class="q"><div class="n">1</div><div><h3>Ratify the structure</h3><p>Three pillars, with clear roles for Sandra SI, Rulebook and shared infrastructure.</p></div></div>
-  <div class="q"><div class="n">2</div><div><h3>Approve the product inventory</h3><p>Classify each product as available, beta, pilot or research. Name owners and funding.</p></div></div>
-  <div class="q"><div class="n">3</div><div><h3>Choose design partners</h3><p>Pick first workflows and confirm demand, data permissions and commercial fit.</p></div></div>
-  <div class="q"><div class="n">4</div><div><h3>Agree the platform basics</h3><p>Common controls, billing units and migration principles.</p></div></div>
-  <div class="q"><div class="n">5</div><div><h3>Set baselines and targets</h3><p>With every function involved, then fund the initiatives and write the PRDs.</p></div></div>
+  <div class="kicker">Agreement</div>
+  <h2 style="margin-bottom:18px">Review to agree</h2>
+  <div class="agrees">
+    <button class="ag" role="checkbox" aria-checked="false"><span class="box"></span><span class="t"><b>The structure</b><em>Three pillars, supported by Sandra SI, Rulebook and the shared data infrastructure.</em></span></button>
+    <button class="ag" role="checkbox" aria-checked="false"><span class="box"></span><span class="t"><b>The product inventory</b><em>Every product is classed as available, beta, pilot or research, with an owner and funding.</em></span></button>
+    <button class="ag" role="checkbox" aria-checked="false"><span class="box"></span><span class="t"><b>The design partners</b><em>First workflows chosen, with demand, data permissions and commercial fit confirmed.</em></span></button>
+    <button class="ag" role="checkbox" aria-checked="false"><span class="box"></span><span class="t"><b>The platform basics</b><em>Common controls, billing units and migration principles set before we widen the range.</em></span></button>
+    <button class="ag" role="checkbox" aria-checked="false"><span class="box"></span><span class="t"><b>The baselines and targets</b><em>Agreed with every function, then turned into funded initiatives and PRDs.</em></span></button>
+  </div>
+  <p class="close">Prembly should be the infrastructure institutions rely on to know who they are dealing with, understand the risk, apply their policies and stay compliant.</p>
 </section>
 
 </main>
@@ -341,6 +351,7 @@
   }
   document.getElementById('back').onclick = () => go(i - 1);
   document.getElementById('next').onclick = () => go(i === steps.length - 1 ? 0 : i + 1);
+  document.querySelectorAll('.ag').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true')));
   let sx=null, sy=null;
   document.addEventListener('touchstart', e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
   document.addEventListener('touchend', e => {
@@ -348,7 +359,7 @@
     if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) go(i + (dx<0 ? 1 : -1));
   }, {passive:true});
   document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    if (e.key === 'ArrowRight' || (e.key === ' ' && !(e.target.closest && e.target.closest('.ag')))) { e.preventDefault(); go(i + 1); }
     if (e.key === 'ArrowLeft') go(i - 1);
   });
   go((parseInt(location.hash.slice(1)) || 1) - 1);
