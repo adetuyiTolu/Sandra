@@ -64,6 +64,9 @@
   .boxes { display:grid; gap:8px; } .boxes.b6 { grid-template-columns:repeat(6,1fr); } .boxes.b8 { grid-template-columns:repeat(8,1fr); }
   .boxes div { border:1px solid var(--line); border-radius:6px; padding:10px 6px; text-align:center; font-size:13.5px; font-weight:500; }
   .cols { display:grid; gap:20px; } .cols.c3 { grid-template-columns:repeat(3,1fr); } .cols.c2 { grid-template-columns:1fr 1fr; }
+  .cards.g ul { list-style:none; color:var(--muted); font-size:14.5px; line-height:1.5; margin-top:4px; }
+  .cards.g li { padding-left:14px; position:relative; margin-top:6px; }
+  .cards.g li::before { content:""; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--brand-dark); }
   .cols h4 { font-size:15px; font-weight:600; margin-bottom:3px; } .cols h4 i { font-style:normal; font-weight:400; color:var(--muted); font-size:13px; margin-left:6px; }
   .cols ul { list-style:none; color:var(--muted); font-size:13.5px; line-height:1.55; }
   .cols ul li { margin:0; padding-left:14px; position:relative; }
@@ -214,14 +217,32 @@
 </section>
 
 <section class="step">
-  <div class="kicker">Measures and guardrails</div>
-  <h2>How we know it works, and the lines we hold</h2>
+  <div class="kicker">Measures</div>
+  <h2>How we know it works</h2>
   <p class="lead">North star (proposed): institutions each month completing at least two different trust workflows in production.</p>
-  <div class="cards c2">
-    <div class="card"><h3>Measure</h3><p>Retention, multi pillar adoption, gross margin, accuracy, speed, false positives. Baselined first, targets after.</p></div>
-    <div class="card"><h3>Data rules</h3><p>Clear source rights, retention and access logs. Never assume data can be shared across institutions or used to train models.</p></div>
-    <div class="card"><h3>AI and credit rules</h3><p>Test for bias and drift, explain with evidence, keep humans in the loop.</p></div>
-    <div class="card"><h3>Stay focused</h3><p>No unrelated markets, no custom forks per client, no request that must go through Sandra.</p></div>
+  <div class="cards c4">
+    <div class="card"><h3>Commercial</h3><p>Net revenue retention, multi pillar attach rate, gross margin by product.</p></div>
+    <div class="card"><h3>Identity</h3><p>Accuracy by source, p95 latency, availability, cost per verification.</p></div>
+    <div class="card"><h3>Risk</h3><p>Fraud precision and recall, false positives, time to investigate.</p></div>
+    <div class="card"><h3>Compliance</h3><p>Screening coverage, alert review time, evidence completeness.</p></div>
+    <div class="card"><h3>Rulebook</h3><p>Production decisions, reproducibility, decision latency.</p></div>
+    <div class="card"><h3>Sandra SI</h3><p>Grounded task completion, analyst time saved, unsupported claims.</p></div>
+    <div class="card"><h3>Infrastructure</h3><p>Entity resolution accuracy, data freshness, security incidents.</p></div>
+    <div class="card"><h3>How we run it</h3><p>Baseline first, then set targets. Review weekly, monthly and quarterly.</p></div>
+  </div>
+</section>
+
+<section class="step wide">
+  <div class="kicker">Guardrails</div>
+  <h2>The lines we hold</h2>
+  <p class="lead">Governance is a prerequisite, not a later feature.</p>
+  <div class="cards c3 g">
+    <div class="card"><h3>Data governance</h3>
+      <ul><li>Purpose limitation and documented source rights</li><li>Lawful collection, retention and deletion</li><li>Access logging and tenant isolation</li><li>Accurate provenance and correction</li><li>Fraud Bank and Trust Graph separate suspected from confirmed signals and support disputes</li><li>Never assume data can be shared across institutions or used to train models</li></ul></div>
+    <div class="card"><h3>AI and credit decisions</h3>
+      <ul><li>Model evaluation, drift and bias monitoring</li><li>Evidence grounded explanations</li><li>Restricted tool execution and policy versioning</li><li>Human review where it matters</li><li>Legal and compliance validate jurisdiction rules before release</li><li>Never present an AI inference as authoritative fact</li></ul></div>
+    <div class="card"><h3>Stay modular</h3>
+      <ul><li>No unrelated cybersecurity categories just to enter a market</li><li>Not every request depends on Sandra SI</li><li>No duplicate policy engines inside products</li><li>No exposing raw restricted data</li><li>No custom variants without a repeatable product reason</li></ul></div>
   </div>
 </section>
 
