@@ -33,7 +33,7 @@
   ol.list { margin:8px 0 0 22px; color:var(--muted); font-size:17px; max-width:720px; }
   ol.list li { margin-top:8px; } ol.list strong { color:var(--ink); font-weight:600; }
   .q { display:flex; gap:20px; padding:18px 0; border-top:1px solid var(--line); }
-  .q .n { flex:none; width:36px; color:var(--brand-dark); font-weight:700; font-size:20px; }
+  .q .n { flex:none; width:84px; color:var(--brand-dark); font-weight:700; font-size:20px; }
   .q h3 { font-size:18px; font-weight:600; } .q p { color:var(--muted); font-size:16px; }
   .gate { margin-top:6px; font-size:15px; color:var(--ink); }
   table { width:100%; border-collapse:collapse; font-size:16px; margin-top:8px; }
@@ -165,12 +165,12 @@
 
 <section class="step">
   <div class="kicker">The 2027 roadmap</div>
-  <h2>Four quarters, each with a gate</h2>
-  <p class="lead">We only move on when the gate is met. Dates are planning assumptions to confirm in Q1.</p>
-  <div class="q"><div class="n">Q1</div><div><h3>Establish the foundation</h3><p>List every product and map it to the pillars. Set shared standards for identity, events, audit and metering. Pick design partners. Baseline reliability and revenue.</p><div class="gate">Gate: inventory, architecture, backlog, baseline and committed design partners.</div></div></div>
-  <div class="q"><div class="n">Q2</div><div><h3>Integrate and productize</h3><p>Ship one joined up onboarding and risk workflow using verification, fraud signals and Rulebook. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra investigations.</p><div class="gate">Gate: the workflow is reliable, reproducible and valuable to pilot customers.</div></div></div>
-  <div class="q"><div class="n">Q3</div><div><h3>Extend across the lifecycle</h3><p>Grow transaction monitoring and AML case management. Pilot Trust Graph and Fraud Bank enrichment. Pilot credit decisioning with a qualified lender.</p><div class="gate">Gate: measurable value, acceptable error rates and a viable cost to serve.</div></div></div>
-  <div class="q"><div class="n">Q4</div><div><h3>Scale what works</h3><p>Generalize what proved out, sell Sandra and Rulebook on their own where demand exists, retire weak products, and publish the 2028 investment plan.</p><div class="gate">Gate: a repeatable sales and deployment motion and a measured 2028 plan.</div></div></div>
+  <h2>Four phases, each with a gate</h2>
+  <p class="lead">We only move to the next phase when the gate is met. The order matters more than exact dates, which get confirmed once the first phase starts.</p>
+  <div class="q"><div class="n">First</div><div><h3>Establish the foundation</h3><p>List every product and map it to the pillars. Set shared standards for identity, events, audit and metering. Pick design partners. Baseline reliability and revenue.</p><div class="gate">Gate: inventory, architecture, backlog, baseline and committed design partners.</div></div></div>
+  <div class="q"><div class="n">Second</div><div><h3>Integrate and productize</h3><p>Ship one joined up onboarding and risk workflow using verification, fraud signals and Rulebook. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra investigations.</p><div class="gate">Gate: the workflow is reliable, reproducible and valuable to pilot customers.</div></div></div>
+  <div class="q"><div class="n">Third</div><div><h3>Extend across the lifecycle</h3><p>Grow transaction monitoring and AML case management. Pilot Trust Graph and Fraud Bank enrichment. Pilot credit decisioning with a qualified lender.</p><div class="gate">Gate: measurable value, acceptable error rates and a viable cost to serve.</div></div></div>
+  <div class="q"><div class="n">Fourth</div><div><h3>Scale what works</h3><p>Generalize what proved out, sell Sandra and Rulebook on their own where demand exists, retire weak products, and publish the 2028 investment plan.</p><div class="gate">Gate: a repeatable sales and deployment motion and a measured 2028 plan.</div></div></div>
 </section>
 
 <section class="step">
@@ -178,7 +178,7 @@
   <h2>How we know it is working, and the lines we hold</h2>
   <div class="note" style="margin-top:0"><b>North star (proposed):</b> institutions each month completing at least two different trust workflows in production. Setting up or testing does not count.</div>
   <div class="cards" style="margin-top:14px">
-    <div class="card"><h3>Measure</h3><p>Revenue retention, multi pillar adoption, gross margin, accuracy, speed, false positives, analyst time saved. All baselined in Q1 before any targets are set.</p></div>
+    <div class="card"><h3>Measure</h3><p>Revenue retention, multi pillar adoption, gross margin, accuracy, speed, false positives, analyst time saved. All baselined in the first phase before any targets are set.</p></div>
     <div class="card"><h3>Data rules</h3><p>Governance comes first. Clear source rights, retention, access logs and a way to dispute errors. Never assume data can be shared across institutions or used to train models.</p></div>
     <div class="card"><h3>AI and credit rules</h3><p>Evaluate for bias and drift, explain with evidence, keep humans in the loop, and never present an AI guess as fact.</p></div>
     <div class="card"><h3>Stay focused</h3><p>No unrelated markets, no custom forks per client, and nothing that forces every request through Sandra.</p></div>
