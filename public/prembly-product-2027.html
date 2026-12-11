@@ -56,7 +56,21 @@
   .next { background:var(--brand-dark); color:#fff; } .next:hover { background:#17766d; }
   .back { background:#fff; color:var(--ink); border:1px solid var(--line); } .back:hover { border-color:var(--ink); }
   .btn:disabled { opacity:.35; cursor:default; }
-  @media (max-width:640px){ .cards.c2,.cards.c3,.cards.c4,.phases{grid-template-columns:1fr;}  h1{font-size:30px;} h2{font-size:26px;} .dots{display:none;} .step{padding:32px 20px 16px;} }
+
+  .step.wide { max-width:1080px; }
+  .arch { margin-top:clamp(10px,2vh,18px); }
+  .layer { display:grid; grid-template-columns:170px 1fr; gap:20px; padding:clamp(8px,1.6vh,14px) 0; border-top:1px solid var(--line); align-items:start; }
+  .lab { font-weight:600; font-size:15px; line-height:1.3; } .lab span { display:block; color:var(--brand-dark); font-size:13px; font-weight:700; margin-bottom:2px; }
+  .boxes { display:grid; gap:8px; } .boxes.b6 { grid-template-columns:repeat(6,1fr); } .boxes.b8 { grid-template-columns:repeat(8,1fr); }
+  .boxes div { border:1px solid var(--line); border-radius:6px; padding:10px 6px; text-align:center; font-size:13.5px; font-weight:500; }
+  .cols { display:grid; gap:20px; } .cols.c3 { grid-template-columns:repeat(3,1fr); } .cols.c2 { grid-template-columns:1fr 1fr; }
+  .cols h4 { font-size:15px; font-weight:600; margin-bottom:3px; } .cols h4 i { font-style:normal; font-weight:400; color:var(--muted); font-size:13px; margin-left:6px; }
+  .cols ul { list-style:none; color:var(--muted); font-size:13.5px; line-height:1.55; }
+  .cols ul li { margin:0; padding-left:14px; position:relative; }
+  .cols ul li::before { content:""; position:absolute; left:0; top:.62em; width:6px; height:1px; background:var(--brand-dark); }
+  .cols ul.two { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; grid-auto-flow:column; grid-template-rows:repeat(3,auto); }
+  .boxes div { display:flex; align-items:center; justify-content:center; }
+  @media (max-width:640px){ .layer{grid-template-columns:1fr;gap:8px;} .boxes.b6,.boxes.b8,.cols.c3,.cols.c2{grid-template-columns:1fr 1fr;} .cards.c2,.cards.c3,.cards.c4,.phases{grid-template-columns:1fr;}  h1{font-size:30px;} h2{font-size:26px;} .dots{display:none;} .step{padding:32px 20px 16px;} }
 </style>
 </head>
 <body>
@@ -76,6 +90,28 @@
     <div class="card"><h3>Identity verification</h3><p>It stays our entry point. We are not walking away from it.</p></div>
     <div class="card"><h3>Risk, decisions and compliance</h3><p>More value on top of the same identity foundation.</p></div>
     <div class="card"><h3>More recurring revenue</h3><p>Earn more from each customer, not just per check.</p></div>
+  </div>
+</section>
+
+<section class="step wide">
+  <div class="kicker">The architecture</div>
+  <h2>Prembly product structure</h2>
+  <div class="arch">
+    <div class="layer"><div class="lab"><span>01</span>Access layer</div>
+      <div class="boxes b6"><div>Dashboard</div><div>APIs</div><div>SDKs</div><div>MCP Server</div><div>Agents</div><div>Other integrations</div></div></div>
+    <div class="layer"><div class="lab"><span>02</span>Business solutions</div>
+      <div class="cols c3">
+        <div><h4>Identity Verification</h4><ul class=""><li>KYC</li><li>KYB</li><li>Biometrics</li><li>Background checks</li></ul></div>
+        <div><h4>Risk Intelligence</h4><ul class=""><li>Fraud Intelligence</li><li>Credit Decisioning</li><li>Counterparty Risk</li><li>Risk Scoring</li><li>Device Intelligence</li></ul></div>
+        <div><h4>Compliance</h4><ul class=""><li>AML Screening</li><li>Transaction Monitoring</li><li>Regulatory Intelligence</li><li>Compliance Tracker</li></ul></div>
+      </div></div>
+    <div class="layer"><div class="lab"><span>03</span>Intelligence &amp; decisioning</div>
+      <div class="cols c2">
+        <div><h4>Sandra SI <i>Intelligence engine</i></h4><ul class="two"><li>AI/ML Models</li><li>Predictive Intelligence</li><li>Reasoning</li><li>AI Agents</li><li>Orchestration</li><li>MCP Server</li></ul></div>
+        <div><h4>Rulebook <i>Policy &amp; decision engine</i></h4><ul class="two"><li>Business Rules</li><li>Policies</li><li>Thresholds</li><li>Decision Workflows</li><li>Policy Enforcement</li></ul></div>
+      </div></div>
+    <div class="layer"><div class="lab"><span>04</span>Data &amp; intelligence infrastructure</div>
+      <div class="boxes b8"><div>Trust Graph</div><div>Customer 360</div><div>Vault</div><div>OSINT</div><div>Govt Database</div><div>Fraud Bank</div><div>Entity Resolution</div><div>Data Storage</div></div></div>
   </div>
 </section>
 
