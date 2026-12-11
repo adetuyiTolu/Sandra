@@ -58,12 +58,25 @@
   .btn:disabled { opacity:.35; cursor:default; }
 
   .step.wide { max-width:1080px; }
-  .arch { margin-top:clamp(10px,2vh,18px); }
-  .layer { display:grid; grid-template-columns:170px 1fr; gap:20px; padding:clamp(8px,1.6vh,14px) 0; border-top:1px solid var(--line); align-items:start; }
-  .lab { font-weight:600; font-size:15px; line-height:1.3; } .lab span { display:block; color:var(--brand-dark); font-size:13px; font-weight:700; margin-bottom:2px; }
-  .boxes { display:grid; gap:8px; } .boxes.b6 { grid-template-columns:repeat(6,1fr); } .boxes.b8 { grid-template-columns:repeat(8,1fr); }
-  .boxes div { border:1px solid var(--line); border-radius:6px; padding:10px 6px; text-align:center; font-size:13.5px; font-weight:500; }
-  .cols { display:grid; gap:20px; } .cols.c3 { grid-template-columns:repeat(3,1fr); } .cols.c2 { grid-template-columns:1fr 1fr; }
+  .arch { margin-top:clamp(8px,1.6vh,18px); }
+  .layer { position:relative; display:grid; grid-template-columns:190px 1fr; gap:18px; padding-bottom:clamp(8px,1.8vh,18px); }
+  .layer:not(:last-child)::before { content:""; position:absolute; left:13px; top:34px; bottom:4px; width:1px; background:var(--line); }
+  .layer:not(:last-child)::after { content:""; position:absolute; left:9px; bottom:0; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid var(--line); }
+  .lab { display:flex; gap:12px; align-items:flex-start; font-weight:600; font-size:15px; line-height:1.3; padding-top:4px; }
+  .lab span { flex:none; width:28px; height:28px; margin-top:-4px; border:1.5px solid var(--brand); color:var(--brand-dark); border-radius:7px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; position:relative; z-index:1; }
+  .tiles { display:grid; gap:8px; } .tiles.t6 { grid-template-columns:repeat(6,1fr); } .tiles.t8 { grid-template-columns:repeat(8,1fr); }
+  .tiles div { border:1px solid var(--line); border-radius:8px; padding:8px 6px; text-align:center; font-size:13px; font-weight:500; display:flex; align-items:center; justify-content:center; min-height:clamp(36px,5.6vh,44px); line-height:1.25; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .box { border:1px solid var(--line); border-radius:8px; padding:clamp(8px,1.5vh,12px) 14px; }
+  .box h3 { font-size:15px; font-weight:600; margin-bottom:4px; }
+  .box h3 em { display:block; font-style:normal; font-weight:400; font-size:12.5px; margin-top:1px; }
+  .ck { list-style:none; font-size:13.5px; line-height:1.45; color:var(--muted); }
+  .ck li { position:relative; padding-left:18px; }
+  .ck li::before { content:""; position:absolute; left:2px; top:.45em; width:4px; height:8px; border:solid var(--brand-dark); border-width:0 1.5px 1.5px 0; transform:rotate(40deg); }
+  .ck.two { display:grid; grid-template-columns:1fr 1fr; column-gap:14px; grid-auto-flow:column; grid-template-rows:repeat(3,auto); }
+  .box.eng { background:#17766d; border-color:#17766d; color:#fff; }
+  .box.eng h3 em { color:rgba(255,255,255,.75); }
+  .box.eng .ck { color:rgba(255,255,255,.92); } .box.eng .ck li::before { border-color:#fff; }
   .cards.g ul { list-style:none; color:var(--muted); font-size:14.5px; line-height:1.5; margin-top:4px; }
   .cards.g li { padding-left:14px; position:relative; margin-top:6px; }
   .cards.g li::before { content:""; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--brand-dark); }
@@ -73,23 +86,23 @@
   .steps span { color:var(--brand-dark); font-weight:700; font-size:13px; }
   .steps h3 { font-size:17px; font-weight:600; margin:2px 0 3px; }
   .steps p { color:var(--muted); font-size:14.5px; line-height:1.45; }
-  .cols h4 { font-size:15px; font-weight:600; margin-bottom:3px; } .cols h4 i { font-style:normal; font-weight:400; color:var(--muted); font-size:13px; margin-left:6px; }
-  .cols ul { list-style:none; color:var(--muted); font-size:13.5px; line-height:1.55; }
-  .cols ul li { margin:0; padding-left:14px; position:relative; }
-  .cols ul li::before { content:""; position:absolute; left:0; top:.62em; width:6px; height:1px; background:var(--brand-dark); }
-  .cols ul.two { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; grid-auto-flow:column; grid-template-rows:repeat(3,auto); }
-  .boxes div { display:flex; align-items:center; justify-content:center; }
   html, body { height:100vh; height:100dvh; }
   header, footer { flex:none; }
   .logo b { white-space:nowrap; }
   main { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
   @media (max-width:900px){
-    .layer { grid-template-columns:1fr; gap:8px; }
-    .boxes.b6 { grid-template-columns:repeat(3,1fr); } .boxes.b8 { grid-template-columns:repeat(4,1fr); }
+    .layer { grid-template-columns:1fr; gap:10px; }
+    .layer .body { padding-left:40px; }
+    .ck.two { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; }
+    .tiles.t6 { grid-template-columns:repeat(3,1fr); } .tiles.t8 { grid-template-columns:repeat(4,1fr); }
     .cards.c4 { grid-template-columns:repeat(2,1fr); }
     .steps { grid-template-columns:repeat(2,1fr); gap:14px 20px; }
   }
   @media (max-width:640px){
+    .tiles.t6, .tiles.t8 { grid-template-columns:repeat(2,1fr); }
+    .grid3, .grid2 { grid-template-columns:1fr; }
+    .layer .body { padding-left:0; }
+    .layer::before, .layer::after { display:none; }
     body { font-size:17px; }
     header { padding:12px 16px; gap:10px; }
     .logo { font-size:20px; } .logo b { font-size:12.5px; margin-left:8px; }
@@ -97,11 +110,8 @@
     .step, .step.wide { padding:22px 18px 20px; }
     h1 { font-size:28px; } h2 { font-size:25px; }
     .lead { font-size:17px; margin-bottom:16px; }
-    .boxes.b6 { grid-template-columns:repeat(2,1fr); } .boxes.b8 { grid-template-columns:repeat(2,1fr); }
-    .cols.c3, .cols.c2 { grid-template-columns:1fr; gap:14px; }
     .cards.c3, .cards.c2, .phases, .steps { grid-template-columns:1fr; }
     .cards.c4 { grid-template-columns:1fr; }
-    .cols ul.two { grid-template-columns:1fr 1fr; }
     .flow { font-size:18px; line-height:1.9; } .flow em { margin:0 5px; }
     ol.list { margin-left:18px; font-size:16px; }
     .q .n { width:30px; }
@@ -135,21 +145,29 @@
   <div class="kicker">The architecture</div>
   <h2>Prembly product structure</h2>
   <div class="arch">
-    <div class="layer"><div class="lab"><span>01</span>Access layer</div>
-      <div class="boxes b6"><div>Dashboard</div><div>APIs</div><div>SDKs</div><div>MCP Server</div><div>Agents</div><div>Other integrations</div></div></div>
-    <div class="layer"><div class="lab"><span>02</span>Business solutions</div>
-      <div class="cols c3">
-        <div><h4>Identity Verification</h4><ul class=""><li>KYC</li><li>KYB</li><li>Biometrics</li><li>Background checks</li></ul></div>
-        <div><h4>Risk Intelligence</h4><ul class=""><li>Fraud Intelligence</li><li>Credit Decisioning</li><li>Counterparty Risk</li><li>Risk Scoring</li><li>Device Intelligence</li></ul></div>
-        <div><h4>Compliance</h4><ul class=""><li>AML Screening</li><li>Transaction Monitoring</li><li>Regulatory Intelligence</li><li>Compliance Tracker</li></ul></div>
+    <div class="layer">
+      <div class="lab"><span>1</span>Access layer</div>
+      <div class="body"><div class="tiles t6"><div>Dashboard</div><div>APIs</div><div>SDKs</div><div>MCP Server</div><div>Agents</div><div>Other integrations</div></div></div>
+    </div>
+    <div class="layer">
+      <div class="lab"><span>2</span>Business solutions</div>
+      <div class="body"><div class="grid3">
+        <div class="box"><h3>Identity Verification</h3><ul class="ck "><li>KYC</li><li>KYB</li><li>Biometrics</li><li>Background checks</li></ul></div>
+        <div class="box"><h3>Risk Intelligence</h3><ul class="ck "><li>Fraud Intelligence</li><li>Credit Decisioning</li><li>Counterparty Risk</li><li>Risk Scoring</li><li>Device Intelligence</li></ul></div>
+        <div class="box"><h3>Compliance</h3><ul class="ck "><li>AML Screening</li><li>Transaction Monitoring</li><li>Regulatory Intelligence</li><li>Compliance Tracker</li></ul></div>
       </div></div>
-    <div class="layer"><div class="lab"><span>03</span>Intelligence &amp; decisioning</div>
-      <div class="cols c2">
-        <div><h4>Sandra SI <i>Intelligence engine</i></h4><ul class="two"><li>AI/ML Models</li><li>Predictive Intelligence</li><li>Reasoning</li><li>AI Agents</li><li>Orchestration</li><li>MCP Server</li></ul></div>
-        <div><h4>Rulebook <i>Policy &amp; decision engine</i></h4><ul class="two"><li>Business Rules</li><li>Policies</li><li>Thresholds</li><li>Decision Workflows</li><li>Policy Enforcement</li></ul></div>
+    </div>
+    <div class="layer">
+      <div class="lab"><span>3</span>Intelligence &amp; decisioning</div>
+      <div class="body"><div class="grid2">
+        <div class="box eng"><h3>Sandra SI<em>Intelligence engine</em></h3><ul class="ck two"><li>AI/ML Models</li><li>Predictive Intelligence</li><li>Reasoning</li><li>AI Agents</li><li>Orchestration</li><li>MCP Server</li></ul></div>
+        <div class="box eng"><h3>Rulebook<em>Policy &amp; decision engine</em></h3><ul class="ck two"><li>Business Rules</li><li>Policies</li><li>Thresholds</li><li>Decision Workflows</li><li>Policy Enforcement</li></ul></div>
       </div></div>
-    <div class="layer"><div class="lab"><span>04</span>Data &amp; intelligence infrastructure</div>
-      <div class="boxes b8"><div>Trust Graph</div><div>Customer 360</div><div>Vault</div><div>OSINT</div><div>Govt Database</div><div>Fraud Bank</div><div>Entity Resolution</div><div>Data Storage</div></div></div>
+    </div>
+    <div class="layer">
+      <div class="lab"><span>4</span>Data &amp; intelligence infrastructure</div>
+      <div class="body"><div class="tiles t8"><div>Trust Graph</div><div>Customer 360</div><div>Vault</div><div>OSINT</div><div>Govt Database</div><div>Fraud Bank</div><div>Entity Resolution</div><div>Data Storage</div></div></div>
+    </div>
   </div>
 </section>
 
