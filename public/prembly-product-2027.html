@@ -126,6 +126,17 @@
   .sx .note { max-width:none; margin-top:clamp(10px,2vh,18px); padding-top:10px; font-size:16px; }
   .sx .fine { margin-top:8px; max-width:none; }
   .sx .lead { margin-bottom:clamp(8px,1.8vh,16px); }
+  .a2slide:not(.s5):not(.sx) .a2t, .a2slide:not(.s5):not(.sx) .a2card { border:1px solid #e3ebea; background:#fff; border-radius:10px; box-shadow:0 1px 2px rgba(23,118,109,.05),0 6px 16px rgba(23,118,109,.06); }
+  .a2slide:not(.s5):not(.sx) .a2t { color:#1b2b2a; } .a2slide:not(.s5):not(.sx) .a2t .ic { color:var(--brand); }
+  .a2slide:not(.s5):not(.sx) .a2card h3 { color:#1b2b2a; }
+  .a2slide:not(.s5):not(.sx) .a2card h3 em { color:var(--brand-dark); text-transform:uppercase; letter-spacing:.08em; font-size:11px; font-weight:700; }
+  .a2slide:not(.s5):not(.sx) .a2c { color:var(--muted); }
+  .a2slide:not(.s5):not(.sx) .a2lab .a2nm { color:#1b2b2a; }
+  .a2slide:not(.s5):not(.sx) .a2d4 { background:#17766d; border-radius:10px; padding:8px 14px; gap:2px 12px; }
+  .a2slide:not(.s5):not(.sx) .a2d4 .a2d { background:transparent; border:0; color:#fff; padding:0 4px; }
+  .a2slide:not(.s5):not(.sx) .a2d4 .a2d .ic { color:#fff; }
+  .a2slide:not(.s5):not(.sx) .a2arr { color:var(--brand); }
+  @media (max-height:740px) and (min-width:901px){ .a2slide:not(.s5):not(.sx) .a2c { line-height:1.4; font-size:13px; } .a2slide:not(.s5):not(.sx) .a2t { min-height:50px; } .a2slide:not(.s5):not(.sx) .a2gap { height:12px; } .a2slide:not(.s5):not(.sx) .a2card { padding-top:8px; padding-bottom:6px; } .a2slide:not(.s5):not(.sx) .a2d4 { padding:4px 14px; } .a2slide:not(.s5):not(.sx) h2 { font-size:28px; } }
   @media (max-width:900px){
     .step.title0.on { grid-template-columns:1fr; }
     .t0r { padding:28px 24px 44px; } .t0t:nth-child(even) { transform:none; }
@@ -371,6 +382,7 @@
 </section>
 
 <section class="step wide a2slide">
+  <div class="kicker">The architecture</div>
   <h2>Prembly product structure</h2>
   <div class="a2">
     <div class="a2row"><div class="a2lab"><b class="a2n">01</b><b class="a2nm">Access Layer</b><span>How customers reach us</span></div><div class="a2body a2tiles6"><div class="a2t"><svg class="ic"><use href="#i-Monitor"/></svg><span>Dashboard</span></div><div class="a2t"><svg class="ic"><use href="#i-Code"/></svg><span>APIs</span></div><div class="a2t"><svg class="ic"><use href="#i-Layers"/></svg><span>SDKs</span></div><div class="a2t"><svg class="ic"><use href="#i-Server"/></svg><span>MCP Server</span></div><div class="a2t"><svg class="ic"><use href="#i-Bot"/></svg><span>Agents</span></div><div class="a2t"><svg class="ic"><use href="#i-Puzzle"/></svg><span>Other Integrations</span></div></div></div>
