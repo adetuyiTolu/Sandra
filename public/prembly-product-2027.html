@@ -67,6 +67,12 @@
   .cards.g ul { list-style:none; color:var(--muted); font-size:14.5px; line-height:1.5; margin-top:4px; }
   .cards.g li { padding-left:14px; position:relative; margin-top:6px; }
   .cards.g li::before { content:""; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--brand-dark); }
+  h4.sub { font-size:14px; font-weight:600; color:var(--muted); margin:clamp(14px,3vh,26px) 0 0; }
+  .steps { display:grid; grid-template-columns:repeat(5,1fr); gap:0 20px; margin-top:8px; }
+  .steps div { border-top:2px solid var(--brand); padding-top:10px; }
+  .steps span { color:var(--brand-dark); font-weight:700; font-size:13px; }
+  .steps h3 { font-size:17px; font-weight:600; margin:2px 0 3px; }
+  .steps p { color:var(--muted); font-size:14.5px; line-height:1.45; }
   .cols h4 { font-size:15px; font-weight:600; margin-bottom:3px; } .cols h4 i { font-style:normal; font-weight:400; color:var(--muted); font-size:13px; margin-left:6px; }
   .cols ul { list-style:none; color:var(--muted); font-size:13.5px; line-height:1.55; }
   .cols ul li { margin:0; padding-left:14px; position:relative; }
@@ -81,6 +87,7 @@
     .layer { grid-template-columns:1fr; gap:8px; }
     .boxes.b6 { grid-template-columns:repeat(3,1fr); } .boxes.b8 { grid-template-columns:repeat(4,1fr); }
     .cards.c4 { grid-template-columns:repeat(2,1fr); }
+    .steps { grid-template-columns:repeat(2,1fr); gap:14px 20px; }
   }
   @media (max-width:640px){
     body { font-size:17px; }
@@ -92,7 +99,7 @@
     .lead { font-size:17px; margin-bottom:16px; }
     .boxes.b6 { grid-template-columns:repeat(2,1fr); } .boxes.b8 { grid-template-columns:repeat(2,1fr); }
     .cols.c3, .cols.c2 { grid-template-columns:1fr; gap:14px; }
-    .cards.c3, .cards.c2, .phases { grid-template-columns:1fr; }
+    .cards.c3, .cards.c2, .phases, .steps { grid-template-columns:1fr; }
     .cards.c4 { grid-template-columns:1fr; }
     .cols ul.two { grid-template-columns:1fr 1fr; }
     .flow { font-size:18px; line-height:1.9; } .flow em { margin:0 5px; }
@@ -217,7 +224,7 @@
 <section class="step">
   <div class="kicker">How we make money</div>
   <h2>Land with verification, then expand</h2>
-  <p class="lead">Start with identity checks, then add fraud signals, decisions, monitoring and Sandra as needs grow.</p>
+  <p class="lead">Start with identity checks, then add more as needs grow.</p>
   <div class="cards c3">
     <div class="card"><h3>Per verification</h3><p>KYC, KYB, biometrics</p></div>
     <div class="card"><h3>Per assessment</h3><p>Fraud, device, risk, credit</p></div>
@@ -226,6 +233,15 @@
     <div class="card"><h3>Per task or plan</h3><p>Sandra SI and automation</p></div>
     <div class="card"><h3>Subscription</h3><p>Platform and licensing</p></div>
   </div>
+  <h4 class="sub">Land and expand</h4>
+  <div class="steps">
+    <div><span>1</span><h3>Land</h3><p>Identity verification</p></div>
+    <div><span>2</span><h3>Enrich</h3><p>Fraud, device and risk signals</p></div>
+    <div><span>3</span><h3>Automate</h3><p>Decisions with Rulebook</p></div>
+    <div><span>4</span><h3>Extend</h3><p>Ongoing compliance monitoring</p></div>
+    <div><span>5</span><h3>Embed</h3><p>Sandra SI, Trust Graph, Vault and enterprise services</p></div>
+  </div>
+  <p class="fine" style="margin-top:16px">Package around real workflows: digital onboarding, fraud investigation and AML monitoring.</p>
 </section>
 
 <section class="step">
