@@ -24,6 +24,7 @@
   .lead { font-size:clamp(16px,2.5vh,20px); color:var(--muted); max-width:700px; margin-bottom:clamp(12px,3vh,26px); }
   .cards { display:grid; gap:0 32px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
   .cards.c2 { grid-template-columns:1fr 1fr; } .cards.c3 { grid-template-columns:repeat(3,1fr); margin-bottom:12px; }
+  .cards.c4 { grid-template-columns:repeat(4,1fr); }
   .phases { display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
   .phase { border-top:1px solid var(--line); padding:clamp(10px,2vh,16px) 0; }
   .phase .n { color:var(--brand-dark); font-weight:700; font-size:15px; }
@@ -55,7 +56,7 @@
   .next { background:var(--brand-dark); color:#fff; } .next:hover { background:#17766d; }
   .back { background:#fff; color:var(--ink); border:1px solid var(--line); } .back:hover { border-color:var(--ink); }
   .btn:disabled { opacity:.35; cursor:default; }
-  @media (max-width:640px){ .cards.c2,.cards.c3,.phases{grid-template-columns:1fr;}  h1{font-size:30px;} h2{font-size:26px;} .dots{display:none;} .step{padding:32px 20px 16px;} }
+  @media (max-width:640px){ .cards.c2,.cards.c3,.cards.c4,.phases{grid-template-columns:1fr;}  h1{font-size:30px;} h2{font-size:26px;} .dots{display:none;} .step{padding:32px 20px 16px;} }
 </style>
 </head>
 <body>
@@ -93,12 +94,29 @@
 <section class="step">
   <div class="kicker">How value is delivered</div>
   <h2>Two engines power every pillar</h2>
-  <p class="lead">One engine thinks. The other decides by the customer's own rules.</p>
+  <p class="lead">One engine thinks. The other decides by the customer's own rules. Both run on the shared data infrastructure, next.</p>
   <div class="cards">
     <div class="card"><h3>Sandra SI</h3><p>Reads the evidence and produces scores, insights, investigations and recommendations. External AI agents can use approved tools through the MCP Server.</p></div>
     <div class="card"><h3>Rulebook</h3><p>Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and can be tested before going live.</p></div>
   </div>
   <div class="note"><b>The rule of thumb:</b> Sandra says what the evidence suggests. Rulebook applies approved policy. Sandra can recommend a change but never quietly overrides a rule.</div>
+</section>
+
+<section class="step">
+  <div class="kicker">What Prembly knows</div>
+  <h2>One shared data infrastructure</h2>
+  <p class="lead">The pillars and both engines draw on the same building blocks, so each one is built once.</p>
+  <div class="cards c4">
+    <div class="card"><h3>Trust Graph</h3><p>Links identities, businesses and devices to spot fraud networks.</p></div>
+    <div class="card"><h3>Customer 360</h3><p>One reusable profile per customer entity.</p></div>
+    <div class="card"><h3>Vault</h3><p>Safe storage for sensitive records and evidence.</p></div>
+    <div class="card"><h3>Fraud Bank</h3><p>Confirmed fraud intelligence with source and confidence.</p></div>
+    <div class="card"><h3>Govt Database</h3><p>Authorized official identity and business sources.</p></div>
+    <div class="card"><h3>OSINT</h3><p>Public source research for investigations.</p></div>
+    <div class="card"><h3>Entity Resolution</h3><p>Matches duplicate records without wrongly merging people.</p></div>
+    <div class="card"><h3>Data Storage</h3><p>Reliable storage with retention controls.</p></div>
+  </div>
+  <div class="note">A shared control layer sits underneath: permissions, consent, audit logs, metering and billing.</div>
 </section>
 
 <section class="step">
@@ -112,22 +130,6 @@
     <li><strong>Decide.</strong> AML screening runs, then Rulebook applies the bank's policy: approve, decline or review.</li>
     <li><strong>Monitor.</strong> Transactions and risk changes trigger alerts, and Sandra helps analysts work cases.</li>
     <li><strong>Learn.</strong> Confirmed outcomes improve records and models, within data rights.</li>
-  </ol>
-  <div class="note">The loop turns one billable check into continuing value for the customer.</div>
-</section>
-
-<section class="step">
-  <div class="kicker">How it works</div>
-  <h2>The Trust Loop</h2>
-  <div class="flow"><span>Verify</span><em>→</em><span>Assess</span><em>→</em><span>Decide</span><em>→</em><span>Monitor</span><em>→</em><span>Respond</span><em>→</em><span>Learn</span></div>
-  <p class="lead">Example: a digital bank onboarding a customer.</p>
-  <ol class="list">
-    <li><strong>Verify.</strong> KYC or biometrics confirm the applicant against real sources.</li>
-    <li><strong>Assess.</strong> Fraud Bank, Trust Graph and device signals feed a risk assessment from Sandra.</li>
-    <li><strong>Screen.</strong> AML screening checks sanctions and PEP lists. Possible matches go to a person, they are not treated as confirmed.</li>
-    <li><strong>Decide.</strong> Rulebook applies the bank's policy: approve, decline or review, with reasons.</li>
-    <li><strong>Monitor.</strong> Transactions and risk changes trigger alerts, and Sandra helps analysts work cases.</li>
-    <li><strong>Learn.</strong> Confirmed outcomes improve records and models, within what data rights allow.</li>
   </ol>
   <div class="note">The loop turns one billable check into continuing value for the customer.</div>
 </section>
