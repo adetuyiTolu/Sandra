@@ -97,6 +97,13 @@
   .cards.c3.g .card ul { flex:1; }
   .cards.g .hard { margin-top:14px; padding:12px 14px; background:#17766d; color:#fff; border-radius:8px; font-size:14.5px; line-height:1.45; }
   .cards.g .hard b { display:block; font-size:11.5px; letter-spacing:.07em; text-transform:uppercase; color:rgba(255,255,255,.75); font-weight:600; margin-bottom:2px; }
+  .gls { margin-top:clamp(8px,1.8vh,20px); border-top:1px solid var(--ink); }
+  .gl { display:grid; grid-template-columns:210px 1fr; gap:24px; padding:clamp(9px,1.9vh,20px) 0; border-bottom:1px solid var(--line); }
+  .gh { font-weight:600; font-size:16px; line-height:1.3; display:flex; gap:12px; }
+  .gh span { color:var(--brand-dark); font-weight:700; }
+  .gb .line { font-size:clamp(18px,2.9vh,22px); line-height:1.3; font-weight:600; color:var(--ink); letter-spacing:-.01em; max-width:680px; margin-bottom:9px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px 8px; }
+  .tags span { border:1px solid var(--line); border-radius:6px; padding:3px 9px; font-size:13px; color:var(--muted); }
   .cards.g ul { list-style:none; color:var(--muted); font-size:14.5px; line-height:1.5; margin-top:4px; }
   .cards.g li { padding-left:14px; position:relative; margin-top:6px; }
   .cards.g li::before { content:""; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--brand-dark); }
@@ -116,6 +123,7 @@
     .ck.two { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; }
     .tiles.t6 { grid-template-columns:repeat(3,1fr); } .tiles.t8 { grid-template-columns:repeat(4,1fr); }
     .loop6 { grid-template-columns:repeat(3,1fr); gap:22px 18px; }
+    .gl { grid-template-columns:1fr; gap:6px; }
     .backloop { height:auto; margin:18px 0 0; border:none; border-radius:0; }
     .backloop::before { display:none; }
     .backloop span { position:static; transform:none; padding:0; background:none; white-space:normal; font-size:15px; }
@@ -306,34 +314,30 @@
 
 <section class="step">
   <div class="kicker">Measures</div>
-  <h2>How we know it works</h2>
-  <p class="lead">North star (proposed): institutions each month completing at least two different trust workflows in production.</p>
+  <h2>How we know it is working</h2>
+  <p class="lead">Our main measure (proposed): how many institutions use at least two different Prembly workflows in live production each month.</p>
   <div class="cards c4">
-    <div class="card"><h3>Commercial</h3><p>Net revenue retention, multi pillar attach rate, gross margin by product.</p></div>
-    <div class="card"><h3>Identity</h3><p>Accuracy by source, p95 latency, availability, cost per verification.</p></div>
-    <div class="card"><h3>Risk</h3><p>Fraud precision and recall, false positives, time to investigate.</p></div>
-    <div class="card"><h3>Compliance</h3><p>Screening coverage, alert review time, evidence completeness.</p></div>
-    <div class="card"><h3>Rulebook</h3><p>Production decisions, reproducibility, decision latency.</p></div>
-    <div class="card"><h3>Sandra SI</h3><p>Grounded task completion, analyst time saved, unsupported claims.</p></div>
-    <div class="card"><h3>Infrastructure</h3><p>Entity resolution accuracy, data freshness, security incidents.</p></div>
-    <div class="card"><h3>How we run it</h3><p>Baseline first, then set targets. Review weekly, monthly and quarterly.</p></div>
+    <div class="card"><h3>Commercial</h3><p>Revenue kept from existing customers, customers using more than one pillar, and profit margin by product.</p></div>
+    <div class="card"><h3>Identity</h3><p>Accuracy by data source, response speed, uptime and cost per verification.</p></div>
+    <div class="card"><h3>Risk</h3><p>Fraud caught, false alarms raised and how fast cases are investigated.</p></div>
+    <div class="card"><h3>Compliance</h3><p>Screening coverage, time to review an alert and completeness of evidence.</p></div>
+    <div class="card"><h3>Rulebook</h3><p>Decisions made in production, same input giving the same result, and decision speed.</p></div>
+    <div class="card"><h3>Sandra SI</h3><p>Tasks completed with sources, analyst time saved and claims not backed by evidence.</p></div>
+    <div class="card"><h3>Infrastructure</h3><p>Record matching accuracy, how fresh the data is and security incidents.</p></div>
+    <div class="card"><h3>How we run it</h3><p>Measure first, then set targets. Review weekly, monthly and quarterly.</p></div>
   </div>
 </section>
 
 <section class="step wide">
   <div class="kicker">Guardrails</div>
   <h2>The lines we hold</h2>
-  <p class="lead">Governance is a prerequisite, not a later feature.</p>
-  <div class="cards c3 g">
-    <div class="card"><h3>Data governance</h3>
-      <ul><li>Purpose limits and documented source rights</li><li>Lawful collection, retention and deletion</li><li>Access logging and tenant isolation</li><li>Provenance on every record, and disputes for Fraud Bank and Trust Graph signals</li></ul>
-      <div class="hard"><b>Hard line</b>Never assume data can be shared across institutions or used to train models.</div></div>
-    <div class="card"><h3>AI and credit decisions</h3>
-      <ul><li>Model evaluation, drift and bias monitoring</li><li>Evidence grounded explanations</li><li>Restricted tool execution and policy versioning</li><li>Human review, and legal sign off on jurisdiction rules</li></ul>
-      <div class="hard"><b>Hard line</b>Never present an AI inference as authoritative fact.</div></div>
-    <div class="card"><h3>Stay modular</h3>
-      <ul><li>No unrelated cybersecurity categories</li><li>Not every request depends on Sandra SI</li><li>No duplicate policy engines inside products</li><li>No exposing raw restricted data</li></ul>
-      <div class="hard"><b>Hard line</b>No custom variants without a repeatable product reason.</div></div>
+  <div class="gls">
+    <div class="gl"><div class="gh"><span>1</span>Data governance</div>
+      <div class="gb"><p class="line">Never assume data can be shared across institutions or used to train models.</p><div class="tags"><span>Purpose limits</span><span>Documented source rights</span><span>Lawful collection</span><span>Retention and deletion</span><span>Access logging</span><span>Tenant isolation</span><span>Provenance and disputes</span></div></div></div>
+    <div class="gl"><div class="gh"><span>2</span>AI and credit decisions</div>
+      <div class="gb"><p class="line">Never present an AI inference as authoritative fact.</p><div class="tags"><span>Model evaluation</span><span>Drift and bias monitoring</span><span>Evidence based explanations</span><span>Restricted tool use</span><span>Policy versioning</span><span>Human review</span><span>Legal sign off</span></div></div></div>
+    <div class="gl"><div class="gh"><span>3</span>Staying modular</div>
+      <div class="gb"><p class="line">No custom variants without a repeatable product reason.</p><div class="tags"><span>No unrelated cybersecurity categories</span><span>Not every request depends on Sandra SI</span><span>No duplicate policy engines</span><span>No exposing raw restricted data</span></div></div></div>
   </div>
 </section>
 
