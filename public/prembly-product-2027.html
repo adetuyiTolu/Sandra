@@ -127,6 +127,14 @@
   .trio span { display:block; color:var(--brand-dark); font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
   .trio h3 { font-size:18px; font-weight:600; margin-bottom:4px; } .trio p { color:var(--muted); font-size:15.5px; line-height:1.5; }
 
+  .pils.p2 { grid-template-columns:1fr 1fr; gap:0 40px; }
+  .pts { list-style:none; margin:0 0 4px; padding:0; }
+  .pts li { border-top:1px solid var(--line); padding:clamp(4px,.8vh,8px) 0; font-size:15.5px; line-height:1.35; }
+  .pils.p2 .pil .pl { margin-bottom:8px; }
+  .pils.p2 + .base.thin { margin-top:clamp(8px,1.6vh,16px); }
+  .pils.p2 ~ .note { max-width:none; margin-top:clamp(8px,1.6vh,16px); padding-top:10px; }
+  .dir.r3 { grid-template-rows:repeat(3,auto); }
+  .dr.hl b { color:var(--brand-dark); }
   .pils { display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; margin-top:6px; }
   .pil { border-top:3px solid var(--brand); padding:16px 0 4px; }
   .pil .pn { color:var(--brand-dark); font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
@@ -187,7 +195,7 @@
     .pils, .engs, .chans, .tl, .ms, .trio { grid-template-columns:repeat(2,1fr); gap:22px 24px; }
     .stairs { grid-template-columns:repeat(2,1fr); gap:14px 10px; align-items:start; } .sp { min-height:0 !important; }
     .earn { grid-template-columns:repeat(3,1fr); }
-    .dir { grid-auto-flow:row; grid-template-rows:none; grid-template-columns:1fr; }
+    .dir, .dir.r3 { grid-auto-flow:row; grid-template-rows:none; grid-template-columns:1fr; }
     .tl::after { display:none; }
     .tl { grid-template-columns:1fr; gap:18px; border-top:none; border-left:2px solid var(--ink); margin-left:5px; margin-top:16px; }
     .ti { padding:0 0 4px 22px; } .ti::before { left:-8px; top:6px; }
@@ -208,7 +216,7 @@
     .steps { grid-template-columns:repeat(2,1fr); gap:14px 20px; }
   }
   @media (max-width:640px){
-    .pils, .engs, .chans, .tl, .ms, .trio { grid-template-columns:1fr; gap:18px; }
+    .pils, .pils.p2, .engs, .chans, .tl, .ms, .trio { grid-template-columns:1fr; gap:18px; }
     .earn { grid-template-columns:repeat(2,1fr); }
     .dr { grid-template-columns:1fr; gap:2px; }
     .stairs { grid-template-columns:1fr; gap:0; border-top:1px solid var(--ink); }
@@ -334,6 +342,33 @@
     <div class="dr"><b>Enterprise Data Network</b><span>Connects approved enterprise data sources under customer permissions.</span></div>
   </div>
   <div class="base thin"><h3>Shared control layer</h3><p>Permissions, consent, audit logs, metering and billing sit underneath all of it.</p></div>
+</section>
+
+<section class="step wide">
+  <div class="kicker">Intelligence engine</div>
+  <h2>Sandra SI</h2>
+  <p class="lead">Turns permitted evidence into scores, insights, investigations and recommendations.</p>
+  <div class="dir r3">
+    <div class="dr"><b>AI/ML Models</b><span>Specialist models that score fraud and risk. Each can also be called on its own.</span></div>
+    <div class="dr"><b>Predictive Intelligence</b><span>Turns permitted evidence into risk scores and predictions.</span></div>
+    <div class="dr"><b>Reasoning</b><span>Explains what the evidence suggests, with sources and confidence.</span></div>
+    <div class="dr"><b>AI Agents</b><span>Investigate alerts, assess counterparties and prepare reports for analysts.</span></div>
+    <div class="dr"><b>Orchestration</b><span>Coordinates models, tools and data across a workflow.</span></div>
+    <div class="dr"><b>MCP Server</b><span>Lets approved external agents find and use our tools, within strict limits.</span></div>
+  </div>
+  <div class="note"><b>The boundary:</b> Sandra says what the evidence suggests. It never presents an inference as fact, and never overrides a rule on its own.</div>
+</section>
+
+<section class="step wide">
+  <div class="kicker">Policy and decision engine</div>
+  <h2>Rulebook</h2>
+  <p class="lead">Two levels of rules, applied together.</p>
+  <div class="pils p2">
+    <div class="pil"><span class="pn">Level 1</span><h3>Regulator level</h3><p class="pl">Set at a high level by regulators and law.</p><ul class="pts"><li>Set by regulators, not by Prembly or the customer</li><li>The same for every business in that market</li><li>Business rules sit inside it</li></ul></div>
+    <div class="pil"><span class="pn">Level 2</span><h3>Business level</h3><p class="pl">Owned and set by each business.</p><ul class="pts"><li>Reflects its own risk appetite and policies</li><li>Changed by the business, with approval and versions</li><li>Works within the regulator level rules</li></ul></div>
+  </div>
+  <div class="base thin"><h3>Both levels run on the same building blocks</h3><div class="tags" style="margin-top:8px"><span>Business Rules</span><span>Policies</span><span>Thresholds</span><span>Decision Workflows</span><span>Policy Enforcement</span></div></div>
+  <div class="note"><b>Every decision</b> returns the outcome, the reasons and an audit reference. Policies are versioned, testable and reversible.</div>
 </section>
 
 <section class="step wide">
