@@ -117,7 +117,83 @@
   header, footer { flex:none; }
   .logo b { white-space:nowrap; }
   main { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+
+  /* redesign */
+  .step.cover.on { display:flex; flex-direction:column; justify-content:center; min-height:100%; }
+  .step.cover h1 { font-size:clamp(32px,6.4vh,52px); line-height:1.1; max-width:820px; margin-bottom:18px; }
+  .step.cover .kicker { color:var(--brand-dark); font-weight:600; margin-bottom:14px; }
+  .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; margin-top:clamp(18px,4vh,40px); max-width:860px; }
+  .trio > div { border-top:3px solid var(--ink); padding-top:14px; }
+  .trio span { display:block; color:var(--brand-dark); font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
+  .trio h3 { font-size:18px; font-weight:600; margin-bottom:4px; } .trio p { color:var(--muted); font-size:15.5px; line-height:1.5; }
+
+  .pils { display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; margin-top:6px; }
+  .pil { border-top:3px solid var(--brand); padding:16px 0 4px; }
+  .pil .pn { color:var(--brand-dark); font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .pil h3 { font-size:22px; font-weight:700; margin:4px 0 2px; letter-spacing:-.01em; }
+  .pil .pl { font-size:17px; color:var(--ink); margin-bottom:14px; }
+
+  .engs { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .eng2 { background:#17766d; color:#fff; border-radius:8px; padding:clamp(12px,2.2vh,18px) 20px; }
+  .eng2 h3 { font-size:20px; font-weight:700; } .eng2 em { display:block; font-style:normal; font-size:13px; color:rgba(255,255,255,.75); margin:1px 0 8px; }
+  .eng2 p { font-size:15px; line-height:1.5; color:rgba(255,255,255,.94); }
+  .conn { position:relative; height:clamp(30px,5vh,44px); }
+  .conn i { position:absolute; top:0; bottom:0; width:1.5px; background:var(--brand); }
+  .conn i:nth-child(1) { left:25%; } .conn i:nth-child(2) { left:75%; }
+  .conn i::before { content:""; position:absolute; left:-4.75px; top:-1px; border-left:5.5px solid transparent; border-right:5.5px solid transparent; border-bottom:8px solid var(--brand); }
+  .conn span { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:#fff; padding:0 12px; font-size:13px; color:var(--brand-dark); font-weight:600; white-space:nowrap; }
+  .base { border:1.5px solid var(--brand); border-radius:8px; padding:clamp(10px,2vh,16px) 20px; }
+  .base .bh { display:flex; align-items:baseline; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+  .base h3 { font-size:18px; font-weight:700; } .base em { font-style:normal; color:var(--muted); font-size:14px; }
+  .base.thin { margin-top:clamp(12px,3vh,24px); } .base.thin p { color:var(--muted); font-size:15px; margin:2px 0 0; max-width:none; }
+
+  .dir { display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(4,auto); gap:0 40px; border-top:1px solid var(--ink); }
+  .dr { display:grid; grid-template-columns:150px 1fr; gap:14px; padding:clamp(8px,1.7vh,14px) 0; border-bottom:1px solid var(--line); align-items:baseline; }
+  .dr b { font-size:16px; font-weight:600; } .dr span { color:var(--muted); font-size:15px; line-height:1.45; }
+
+  .chans { display:grid; grid-template-columns:repeat(4,1fr); gap:0 24px; margin-top:clamp(16px,5vh,44px); }
+  .ch { border-top:3px solid var(--brand); padding:16px 0 clamp(26px,7vh,64px); position:relative; }
+  .ch::after { content:""; position:absolute; left:0; bottom:0; width:1.5px; height:clamp(22px,6vh,52px); background:var(--brand); }
+  .ch h3 { font-size:20px; font-weight:700; margin-bottom:6px; } .ch p { color:var(--muted); font-size:16px; line-height:1.5; }
+  .onep { background:#17766d; color:#fff; border-radius:8px; padding:clamp(14px,2.6vh,22px) 24px; display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; }
+  .onep b { font-size:22px; } .onep span { font-size:17px; color:rgba(255,255,255,.92); }
+
+  .stairs { display:grid; grid-template-columns:repeat(5,1fr); gap:0 6px; align-items:end; margin-top:clamp(8px,2vh,18px); }
+  .sp { border-top:3px solid var(--brand); border-left:1px solid var(--line); padding:12px 12px; }
+  .sp span { color:var(--brand-dark); font-size:13px; font-weight:700; }
+  .sp h3 { font-size:18px; font-weight:700; margin:2px 0 4px; } .sp p { color:var(--muted); font-size:14px; line-height:1.4; }
+  .sp.s1 { min-height:clamp(70px,13vh,104px); } .sp.s2 { min-height:clamp(88px,17vh,134px); } .sp.s3 { min-height:clamp(106px,21vh,164px); } .sp.s4 { min-height:clamp(124px,25vh,194px); } .sp.s5 { min-height:clamp(142px,29vh,224px); border-top-color:var(--brand-dark); }
+  .earn { display:grid; grid-template-columns:repeat(6,1fr); gap:0 14px; border-top:1px solid var(--ink); }
+  .earn div { padding:10px 0; } .earn b { display:block; font-size:14.5px; font-weight:600; } .earn span { display:block; color:var(--muted); font-size:13.5px; line-height:1.4; margin-top:2px; }
+
+  .tl { display:grid; grid-template-columns:repeat(4,1fr); gap:0 26px; margin-top:clamp(24px,6vh,52px); border-top:2px solid var(--ink); position:relative; }
+  .tl::after { content:""; position:absolute; right:-2px; top:-7px; border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:9px solid var(--ink); }
+  .ti { position:relative; padding-top:18px; }
+  .ti::before { content:""; position:absolute; left:0; top:-7px; width:12px; height:12px; border-radius:50%; background:var(--brand); }
+  .ti .ord { display:block; font-size:clamp(24px,4.4vh,32px); font-weight:700; color:var(--brand-dark); letter-spacing:-.02em; margin-bottom:6px; }
+  .ti h3 { font-size:19px; font-weight:600; margin-bottom:6px; } .ti p { color:var(--muted); font-size:16px; line-height:1.5; }
+
+  .north { background:#17766d; color:#fff; border-radius:8px; padding:clamp(14px,2.6vh,22px) 24px; margin:clamp(8px,2vh,16px) 0 clamp(8px,2vh,16px); }
+  .north span { display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.75); font-weight:600; margin-bottom:4px; }
+  .north p { color:#fff; font-size:clamp(18px,3vh,23px); font-weight:600; line-height:1.3; max-width:760px; margin:0; letter-spacing:-.01em; }
+  .ms { display:grid; grid-template-columns:repeat(4,1fr); gap:0 28px; }
+  .m { border-top:1px solid var(--line); padding:clamp(8px,1.8vh,14px) 0; }
+  .m h3 { font-size:16px; font-weight:600; margin-bottom:3px; } .m p { color:var(--muted); font-size:14.5px; line-height:1.45; }
+
+  .head-row { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
+  .tally { color:var(--muted); font-size:15px; font-weight:600; padding-bottom:12px; white-space:nowrap; }
+  .tally.done { color:var(--brand-dark); }
   @media (max-width:900px){
+    .pils, .engs, .chans, .tl, .ms, .trio { grid-template-columns:repeat(2,1fr); gap:22px 24px; }
+    .stairs { grid-template-columns:repeat(2,1fr); gap:14px 10px; align-items:start; } .sp { min-height:0 !important; }
+    .earn { grid-template-columns:repeat(3,1fr); }
+    .dir { grid-auto-flow:row; grid-template-rows:none; grid-template-columns:1fr; }
+    .tl::after { display:none; }
+    .tl { grid-template-columns:1fr; gap:18px; border-top:none; border-left:2px solid var(--ink); margin-left:5px; margin-top:16px; }
+    .ti { padding:0 0 4px 22px; } .ti::before { left:-8px; top:6px; }
+    .stairs { grid-template-columns:1fr; gap:0; border-top:1px solid var(--ink); }
+    .sp, .sp.s5 { border-top:none; border-left:none; border-bottom:1px solid var(--line); padding:10px 0; display:grid; grid-template-columns:28px 1fr; column-gap:6px; }
+    .sp span { grid-row:1 / span 2; padding-top:3px; } .sp h3 { margin:0 0 2px; }
     .layer { grid-template-columns:1fr; gap:10px; }
     .layer .body { padding-left:40px; }
     .ck.two { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; }
@@ -132,6 +208,16 @@
     .steps { grid-template-columns:repeat(2,1fr); gap:14px 20px; }
   }
   @media (max-width:640px){
+    .pils, .engs, .chans, .tl, .ms, .trio { grid-template-columns:1fr; gap:18px; }
+    .earn { grid-template-columns:repeat(2,1fr); }
+    .dr { grid-template-columns:1fr; gap:2px; }
+    .stairs { grid-template-columns:1fr; gap:0; border-top:1px solid var(--ink); }
+    .sp, .sp.s5 { border-top:none; border-left:none; border-bottom:1px solid var(--line); padding:10px 0; display:grid; grid-template-columns:28px 1fr; column-gap:6px; }
+    .sp span { grid-row:1 / span 2; padding-top:3px; } .sp h3 { margin:0 0 2px; }
+    .earn div { padding:8px 0; }
+    .conn span { font-size:12px; padding:0 8px; }
+    .tl { border-top:none; border-left:2px solid var(--ink); margin-left:5px; margin-top:16px; }
+    .ti { padding:0 0 4px 22px; } .ti::before { left:-8px; top:6px; }
     .tiles.t6, .tiles.t8 { grid-template-columns:repeat(2,1fr); }
     .grid3, .grid2 { grid-template-columns:1fr; }
     .layer .body { padding-left:0; }
@@ -167,14 +253,14 @@
 
 <main id="main">
 
-<section class="step">
-  <div class="kicker">2027 product plan</div>
+<section class="step cover">
+  <div class="kicker">Prembly · 2027 product plan</div>
   <h1>Solidifying our trust infrastructure through data and Super Intelligence</h1>
   <p class="lead">Today most customers use us to check who someone is. In 2027 we want them to use us for the whole job: know who they are dealing with, understand the risk, make the decision and stay compliant.</p>
-  <div class="cards">
-    <div class="card"><h3>Identity verification</h3><p>It stays our entry point. We are not walking away from it.</p></div>
-    <div class="card"><h3>Risk, decisions and compliance</h3><p>More value on top of the same identity foundation.</p></div>
-    <div class="card"><h3>More recurring revenue</h3><p>Earn more from each customer, not just per check.</p></div>
+  <div class="trio">
+    <div><span>Keep</span><h3>Identity verification</h3><p>It stays our entry point. We are not walking away from it.</p></div>
+    <div><span>Add</span><h3>Risk, decisions and compliance</h3><p>More value on top of the same identity foundation.</p></div>
+    <div><span>Aim</span><h3>More recurring revenue</h3><p>Earn more from each customer, not just per check.</p></div>
   </div>
 </section>
 
@@ -208,45 +294,46 @@
   </div>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">What customers buy</div>
   <h2>Three business pillars</h2>
   <p class="lead">Customers can buy one pillar or combine them. They never have to buy everything.</p>
-  <div class="cards">
-    <div class="card"><h3>Identity Verification</h3><p>Prove someone or something is real. KYC, KYB, biometrics and background checks.</p></div>
-    <div class="card"><h3>Risk Intelligence</h3><p>Understand exposure. Fraud, credit decisioning, counterparty risk, risk scoring and device intelligence.</p></div>
-    <div class="card"><h3>Compliance</h3><p>Meet obligations. AML screening, transaction monitoring, regulatory intelligence and a compliance tracker.</p></div>
+  <div class="pils">
+    <div class="pil"><span class="pn">Pillar 1</span><h3>Identity Verification</h3><p class="pl">Establish authenticity.</p><div class="tags"><span>KYC</span><span>KYB</span><span>Biometrics</span><span>Background checks</span></div></div>
+    <div class="pil"><span class="pn">Pillar 2</span><h3>Risk Intelligence</h3><p class="pl">Understand exposure.</p><div class="tags"><span>Fraud</span><span>Credit decisioning</span><span>Counterparty risk</span><span>Risk scoring</span><span>Device intelligence</span></div></div>
+    <div class="pil"><span class="pn">Pillar 3</span><h3>Compliance</h3><p class="pl">Support obligations.</p><div class="tags"><span>AML screening</span><span>Transaction monitoring</span><span>Regulatory intelligence</span><span>Compliance tracker</span></div></div>
   </div>
-  <div class="note">We support compliance outcomes. We do not guarantee that a customer is compliant.</div>
+  <p class="fine">We support compliance outcomes. We do not guarantee that a customer is compliant.</p>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">Engines and data</div>
   <h2>Two engines, one shared data infrastructure</h2>
   <p class="lead">Two engines power every pillar. Both run on the same data foundation.</p>
-  <div class="cards c3">
-    <div class="card"><h3>Sandra SI</h3><p><b>Intelligence engine.</b> Reads the evidence and produces scores, insights, investigations and recommendations. External agents use approved tools through the MCP Server.</p></div>
-    <div class="card"><h3>Rulebook</h3><p><b>Policy and decision engine.</b> Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and testable.</p></div>
-    <div class="card"><h3>Shared data infrastructure</h3><p><b>What Prembly knows.</b> Trust Graph, Customer 360, Vault, OSINT, Govt Database, Fraud Bank, Entity Resolution and Data Storage, built once and reused by everything.</p></div>
+  <div class="engs">
+    <div class="eng2"><h3>Sandra SI</h3><em>Intelligence engine</em><p>Reads the evidence and produces scores, insights, investigations and recommendations. External agents use approved tools through the MCP Server.</p></div>
+    <div class="eng2"><h3>Rulebook</h3><em>Policy and decision engine</em><p>Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and testable.</p></div>
   </div>
-  <div class="note"><b>The rule of thumb:</b> Sandra says what the evidence suggests. Rulebook applies approved policy. Sandra can recommend a change but never quietly overrides a rule. Both draw on the shared data.</div>
+  <div class="conn"><i></i><i></i><span>both draw on the same data</span></div>
+  <div class="base"><div class="bh"><h3>Shared data infrastructure</h3><em>What Prembly knows</em></div><div class="tags"><span>Trust Graph</span><span>Customer 360</span><span>Vault</span><span>OSINT</span><span>Govt Database</span><span>Fraud Bank</span><span>Entity Resolution</span><span>Data Storage</span></div></div>
+  <div class="note"><b>The rule of thumb:</b> Sandra says what the evidence suggests. Rulebook applies approved policy. Sandra can recommend a change but never quietly overrides a rule.</div>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">What Prembly knows</div>
   <h2>One shared data infrastructure</h2>
   <p class="lead">The pillars and both engines draw on the same building blocks, so each one is built once.</p>
-  <div class="cards c4">
-    <div class="card"><h3>Trust Graph</h3><p>Links identities, businesses and devices to spot fraud networks.</p></div>
-    <div class="card"><h3>Customer 360</h3><p>One reusable profile per customer entity.</p></div>
-    <div class="card"><h3>Vault</h3><p>Safe storage for sensitive records and evidence.</p></div>
-    <div class="card"><h3>Fraud Bank</h3><p>Confirmed fraud intelligence with source and confidence.</p></div>
-    <div class="card"><h3>Govt Database</h3><p>Authorized official identity and business sources.</p></div>
-    <div class="card"><h3>OSINT</h3><p>Public source research for investigations.</p></div>
-    <div class="card"><h3>Entity Resolution</h3><p>Matches duplicate records without wrongly merging people.</p></div>
-    <div class="card"><h3>Data Storage</h3><p>Reliable storage with retention controls.</p></div>
+  <div class="dir">
+    <div class="dr"><b>Trust Graph</b><span>Links identities, businesses and devices to spot fraud networks.</span></div>
+    <div class="dr"><b>Customer 360</b><span>One reusable profile per customer entity.</span></div>
+    <div class="dr"><b>Vault</b><span>Safe storage for sensitive records and evidence.</span></div>
+    <div class="dr"><b>Fraud Bank</b><span>Confirmed fraud intelligence with source and confidence.</span></div>
+    <div class="dr"><b>Govt Database</b><span>Authorized official identity and business sources.</span></div>
+    <div class="dr"><b>OSINT</b><span>Public source research for investigations.</span></div>
+    <div class="dr"><b>Entity Resolution</b><span>Matches duplicate records without wrongly merging people.</span></div>
+    <div class="dr"><b>Data Storage</b><span>Reliable storage with retention controls.</span></div>
   </div>
-  <div class="note">A shared control layer sits underneath: permissions, consent, audit logs, metering and billing.</div>
+  <div class="base thin"><h3>Shared control layer</h3><p>Permissions, consent, audit logs, metering and billing sit underneath all of it.</p></div>
 </section>
 
 <section class="step wide">
@@ -265,66 +352,65 @@
   <div class="note">The loop turns one billable check into continuing value for the customer.</div>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">How customers reach it</div>
   <h2>Four ways in, one platform</h2>
-  <p class="lead">Same capabilities, same permissions, same pricing and audit trail in every channel.</p>
-  <div class="cards">
-    <div class="card"><h3>Dashboard</h3><p>Workspaces for onboarding, fraud, compliance and admin teams.</p></div>
-    <div class="card"><h3>APIs and SDKs</h3><p>Modular APIs with sandbox, docs, webhooks and usage reporting.</p></div>
-    <div class="card"><h3>Sandra and MCP</h3><p>Ask Sandra directly, or let approved external agents call our tools with strict limits.</p></div>
-    <div class="card"><h3>Enterprise deployment</h3><p>Dedicated or private setups when security or residency demands it, from standard options.</p></div>
+  <div class="chans">
+    <div class="ch"><h3>Dashboard</h3><p>Workspaces for onboarding, fraud, compliance and admin teams.</p></div>
+    <div class="ch"><h3>APIs and SDKs</h3><p>Modular APIs with sandbox, docs, webhooks and usage reporting.</p></div>
+    <div class="ch"><h3>Sandra and MCP</h3><p>Ask Sandra directly, or let approved external agents call our tools with strict limits.</p></div>
+    <div class="ch"><h3>Enterprise deployment</h3><p>Dedicated or private setups when security or residency demands it, from standard options.</p></div>
   </div>
+  <div class="onep"><b>One platform</b><span>Same capabilities, permissions, pricing and audit trail in every channel.</span></div>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">How we make money</div>
   <h2>Land with verification, then expand</h2>
-  <p class="lead">Start with identity checks, then add more as needs grow.</p>
-  <div class="cards c3">
-    <div class="card"><h3>Per verification</h3><p>KYC, KYB, biometrics</p></div>
-    <div class="card"><h3>Per assessment</h3><p>Fraud, device, risk, credit</p></div>
-    <div class="card"><h3>Per decision</h3><p>Rulebook outcomes</p></div>
-    <div class="card"><h3>Recurring usage</h3><p>Monitoring and screening</p></div>
-    <div class="card"><h3>Per task or plan</h3><p>Sandra SI and automation</p></div>
-    <div class="card"><h3>Subscription</h3><p>Platform and licensing</p></div>
+  <div class="stairs">
+    <div class="sp s1"><span>1</span><h3>Land</h3><p>Identity verification</p></div>
+    <div class="sp s2"><span>2</span><h3>Enrich</h3><p>Fraud, device and risk signals</p></div>
+    <div class="sp s3"><span>3</span><h3>Automate</h3><p>Decisions with Rulebook</p></div>
+    <div class="sp s4"><span>4</span><h3>Extend</h3><p>Ongoing compliance monitoring</p></div>
+    <div class="sp s5"><span>5</span><h3>Embed</h3><p>Sandra SI, Trust Graph, Vault and enterprise services</p></div>
   </div>
-  <h4 class="sub">Land and expand</h4>
-  <div class="steps">
-    <div><span>1</span><h3>Land</h3><p>Identity verification</p></div>
-    <div><span>2</span><h3>Enrich</h3><p>Fraud, device and risk signals</p></div>
-    <div><span>3</span><h3>Automate</h3><p>Decisions with Rulebook</p></div>
-    <div><span>4</span><h3>Extend</h3><p>Ongoing compliance monitoring</p></div>
-    <div><span>5</span><h3>Embed</h3><p>Sandra SI, Trust Graph, Vault and enterprise services</p></div>
+  <p class="fine" style="margin-top:12px">Package around real workflows: digital onboarding, fraud investigation and AML monitoring.</p>
+  <h4 class="sub">Six ways we earn</h4>
+  <div class="earn">
+    <div><b>Per verification</b><span>KYC, KYB, biometrics</span></div>
+    <div><b>Per assessment</b><span>Fraud, device, risk, credit</span></div>
+    <div><b>Per decision</b><span>Rulebook outcomes</span></div>
+    <div><b>Recurring usage</b><span>Monitoring and screening</span></div>
+    <div><b>Per task or plan</b><span>Sandra SI and automation</span></div>
+    <div><b>Subscription</b><span>Platform and licensing</span></div>
   </div>
-  <p class="fine" style="margin-top:16px">Package around real workflows: digital onboarding, fraud investigation and AML monitoring.</p>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">The 2027 roadmap</div>
   <h2>Four key things we need to do</h2>
   <p class="lead">The order matters more than exact dates.</p>
-  <div class="phases">
-    <div class="phase"><div class="n">First</div><h3>Establish the foundation</h3><p>Map every product to the pillars, set shared standards, pick design partners, baseline the numbers.</p></div>
-    <div class="phase"><div class="n">Second</div><h3>Integrate and productize</h3><p>Ship one joined up onboarding and risk workflow. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra.</p></div>
-    <div class="phase"><div class="n">Third</div><h3>Extend across the lifecycle</h3><p>Grow monitoring and AML cases. Pilot Trust Graph, Fraud Bank enrichment and credit decisioning.</p></div>
-    <div class="phase"><div class="n">Fourth</div><h3>Scale what works</h3><p>Generalize what proved out, sell Sandra and Rulebook on their own, retire weak products, plan 2028.</p></div>
+  <div class="tl">
+    <div class="ti"><span class="ord">First</span><h3>Establish the foundation</h3><p>Map every product to the pillars, set shared standards, pick design partners, baseline the numbers.</p></div>
+    <div class="ti"><span class="ord">Second</span><h3>Integrate and productize</h3><p>Ship one joined up onboarding and risk workflow. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra.</p></div>
+    <div class="ti"><span class="ord">Third</span><h3>Extend across the lifecycle</h3><p>Grow monitoring and AML cases. Pilot Trust Graph, Fraud Bank enrichment and credit decisioning.</p></div>
+    <div class="ti"><span class="ord">Fourth</span><h3>Scale what works</h3><p>Generalize what proved out, sell Sandra and Rulebook on their own, retire weak products, plan 2028.</p></div>
   </div>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">Measures</div>
   <h2>How we know it is working</h2>
-  <p class="lead">Our main measure (proposed): how many institutions use at least two different Prembly workflows in live production each month.</p>
-  <div class="cards c4">
-    <div class="card"><h3>Commercial</h3><p>Revenue kept from existing customers, customers using more than one pillar, and profit margin by product.</p></div>
-    <div class="card"><h3>Identity</h3><p>Accuracy by data source, response speed, uptime and cost per verification.</p></div>
-    <div class="card"><h3>Risk</h3><p>Fraud caught, false alarms raised and how fast cases are investigated.</p></div>
-    <div class="card"><h3>Compliance</h3><p>Screening coverage, time to review an alert and completeness of evidence.</p></div>
-    <div class="card"><h3>Rulebook</h3><p>Decisions made in production, same input giving the same result, and decision speed.</p></div>
-    <div class="card"><h3>Sandra SI</h3><p>Tasks completed with sources, analyst time saved and claims not backed by evidence.</p></div>
-    <div class="card"><h3>Infrastructure</h3><p>Record matching accuracy, how fresh the data is and security incidents.</p></div>
-    <div class="card"><h3>How we run it</h3><p>Measure first, then set targets. Review weekly, monthly and quarterly.</p></div>
+  <div class="north"><span>Main measure (proposed)</span><p>How many institutions use at least two different Prembly workflows in live production each month.</p></div>
+  <div class="ms">
+    <div class="m"><h3>Commercial</h3><p>Revenue kept from existing customers, customers using more than one pillar, and profit margin by product.</p></div>
+    <div class="m"><h3>Identity</h3><p>Accuracy by data source, response speed, uptime and cost per verification.</p></div>
+    <div class="m"><h3>Risk</h3><p>Fraud caught, false alarms raised and how fast cases are investigated.</p></div>
+    <div class="m"><h3>Compliance</h3><p>Screening coverage, time to review an alert and completeness of evidence.</p></div>
+    <div class="m"><h3>Rulebook</h3><p>Decisions made in production, same input giving the same result, and decision speed.</p></div>
+    <div class="m"><h3>Sandra SI</h3><p>Tasks completed with sources, analyst time saved and claims not backed by evidence.</p></div>
+    <div class="m"><h3>Infrastructure</h3><p>Record matching accuracy, how fresh the data is and security incidents.</p></div>
+    <div class="m"><h3>How we run it</h3><p>Measure first, then set targets. Review weekly, monthly and quarterly.</p></div>
   </div>
 </section>
 
@@ -343,7 +429,7 @@
 
 <section class="step">
   <div class="kicker">Agreement</div>
-  <h2 style="margin-bottom:18px">Review to agree</h2>
+  <div class="head-row"><h2 style="margin-bottom:18px">Review to agree</h2><div class="tally" id="tally">0 of 5 agreed</div></div>
   <div class="agrees">
     <button class="ag" role="checkbox" aria-checked="false"><span class="box"></span><span class="t"><b>The structure</b><em>Three pillars, supported by Sandra SI, Rulebook and the shared data infrastructure.</em></span></button>
     <button class="ag" role="checkbox" aria-checked="false"><span class="box"></span><span class="t"><b>The product inventory</b><em>Every product is classed as available, beta, pilot or research, with an owner and funding.</em></span></button>
@@ -381,7 +467,8 @@
   }
   document.getElementById('back').onclick = () => go(i - 1);
   document.getElementById('next').onclick = () => go(i === steps.length - 1 ? 0 : i + 1);
-  document.querySelectorAll('.ag').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true')));
+  const tally = () => { const n = document.querySelectorAll('.ag[aria-checked="true"]').length, t = document.getElementById('tally'); t.textContent = n === 5 ? 'All agreed' : n + ' of 5 agreed'; t.classList.toggle('done', n === 5); };
+  document.querySelectorAll('.ag').forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); tally(); }));
   let sx=null, sy=null;
   document.addEventListener('touchstart', e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
   document.addEventListener('touchend', e => {
