@@ -4,7 +4,7 @@ export default function Product2027Page() {
       <iframe
         src="/prembly-product-2027.html"
         className="w-full h-full border-0"
-        title="Prembly Product Plan 2027"
+        title="Prembly 2027 Product Direction"
       />
     </div>
   )

@@ -3,153 +3,299 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Prembly Product Plan 2027</title>
+<title>Prembly 2027 Product Direction</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg:#0C1210; --card:#131E1B; --elev:#1A2825; --white:#E8EEEC; --mid:#8FA8A1;
-    --light:#5D7A73; --rule:rgba(255,255,255,0.08); --accent:#2DD4BF; --warn:#F5B84B;
-  }
+  :root { --bg:#0C1210; --card:#131E1B; --elev:#1A2825; --white:#E8EEEC; --mid:#8FA8A1; --light:#5D7A73;
+          --rule:rgba(255,255,255,0.08); --accent:#2DD4BF; --warn:#F5B84B; }
   html { scroll-behavior:smooth; }
-  body { background:var(--bg); color:var(--white); font:400 16px/1.55 'IBM Plex Sans',system-ui,sans-serif; }
+  body { background:var(--bg); color:var(--white); font:400 16px/1.6 'IBM Plex Sans',system-ui,sans-serif; }
   .wrap { max-width:1040px; margin:0 auto; padding:56px 32px 96px; }
   .eyebrow { font:500 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
-  h1 { font:700 44px/1.1 Georgia,'Playfair Display',serif; margin:14px 0 16px; }
-  h2 { font:700 26px/1.2 Georgia,serif; margin:0 0 6px; }
-  .lede { color:var(--mid); max-width:720px; font-size:18px; }
-  section { margin-top:64px; padding-top:32px; border-top:1px solid var(--rule); }
-  .sub { color:var(--mid); margin-bottom:24px; max-width:720px; }
-  .draft { display:inline-block; margin-top:20px; padding:6px 12px; border:1px solid var(--warn); color:var(--warn);
-           font:500 12px/1 ui-monospace,monospace; letter-spacing:.06em; border-radius:4px; }
-  .grid { display:grid; gap:16px; }
+  h1 { font:700 44px/1.1 Georgia,serif; margin:14px 0 12px; }
+  h2 { font:700 26px/1.2 Georgia,serif; margin-bottom:8px; }
+  h3 { font-size:18px; margin-bottom:6px; }
+  h4 { font:500 12px/1 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:26px 0 12px; }
+  .lede { color:var(--mid); font-size:19px; max-width:760px; }
+  .meta { color:var(--light); font:500 12px/1.4 ui-monospace,monospace; margin-top:14px; }
+  section { margin-top:60px; padding-top:30px; border-top:1px solid var(--rule); }
+  p { color:var(--mid); max-width:800px; margin-bottom:12px; }
+  p strong, li strong { color:var(--white); font-weight:600; }
+  ul, ol { color:var(--mid); padding-left:20px; max-width:800px; }
+  li { margin-top:6px; }
+  .grid { display:grid; gap:16px; margin-top:16px; }
   .g3 { grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); }
-  .g4 { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .g2 { grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); }
   .card { background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:22px; }
-  .card h3 { font-size:18px; margin-bottom:4px; }
-  .tag { font:500 11px/1 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; display:block; }
-  .card p, .card li { color:var(--mid); font-size:14.5px; }
-  .card ul { padding-left:18px; margin-top:8px; }
-  .card li { margin-top:4px; }
-  .q { background:var(--elev); }
-  .q .tag { color:var(--warn); }
-  table { width:100%; border-collapse:collapse; font-size:14.5px; }
-  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .card p, .card li { font-size:14.5px; }
+  .card p:last-child { margin-bottom:0; }
+  .tag { font:500 11px/1 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:10px; }
+  .note { background:var(--elev); border-left:3px solid var(--warn); padding:14px 18px; border-radius:0 6px 6px 0; margin:20px 0; max-width:800px; }
+  .note p { margin:0; font-size:14.5px; }
+  .gate { border-left:3px solid var(--accent); padding:10px 16px; margin-top:16px; background:var(--elev); border-radius:0 6px 6px 0; max-width:800px; }
+  .gate p { margin:0; font-size:14.5px; }
+  .loop { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0; font:500 14px/1 ui-monospace,monospace; }
+  .loop span { background:var(--card); border:1px solid var(--rule); padding:9px 14px; border-radius:20px; color:var(--white); }
+  .loop i { color:var(--accent); font-style:normal; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; margin-top:12px; }
+  th, td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--rule); vertical-align:top; }
   th { font:500 11px/1 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--light); }
-  td:first-child { color:var(--white); font-weight:500; white-space:nowrap; }
-  td { color:var(--mid); }
-  .risk td:first-child { white-space:normal; }
-  nav { position:sticky; top:0; background:rgba(12,18,16,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--rule); z-index:5; }
-  nav div { max-width:1040px; margin:0 auto; padding:12px 32px; display:flex; gap:22px; flex-wrap:wrap; }
-  nav a { color:var(--mid); text-decoration:none; font-size:13px; }
-  nav a:hover { color:var(--accent); }
-  .foot { margin-top:64px; color:var(--light); font-size:13px; }
-  @media (max-width:640px){ h1{font-size:32px;} .wrap{padding:36px 20px 72px;} td:first-child{white-space:normal;} }
+  td { color:var(--mid); } td:first-child { color:var(--white); font-weight:500; }
+  .num { font-variant-numeric:tabular-nums; text-align:right; }
+  tfoot td { color:var(--white); font-weight:600; border-bottom:none; }
+  nav { position:sticky; top:0; background:rgba(12,18,16,.93); backdrop-filter:blur(6px); border-bottom:1px solid var(--rule); z-index:5; }
+  nav div { max-width:1040px; margin:0 auto; padding:12px 32px; display:flex; gap:20px; flex-wrap:wrap; }
+  nav a { color:var(--mid); text-decoration:none; font-size:13px; } nav a:hover { color:var(--accent); }
+  .foot { margin-top:60px; color:var(--light); font-size:13px; max-width:800px; }
+  @media (max-width:640px){ h1{font-size:32px;} .wrap{padding:36px 20px 72px;} .g2{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
 <nav><div>
-  <a href="#why">Why 2027</a><a href="#bets">Product bets</a><a href="#roadmap">Quarterly roadmap</a>
-  <a href="#principles">Principles</a><a href="#metrics">Success measures</a><a href="#risks">Risks</a><a href="#open">Open decisions</a>
+  <a href="#objectives">Objectives</a><a href="#architecture">Architecture</a><a href="#operation">How it operates</a>
+  <a href="#channels">Distribution</a><a href="#commercial">Commercial</a><a href="#roadmap">Roadmap</a>
+  <a href="#measures">Measures</a><a href="#guardrails">Guardrails</a><a href="#decisions">Decisions</a>
 </div></nav>
 
 <div class="wrap">
-  <div class="eyebrow">Prembly · Product Plan</div>
-  <h1>Product 2027</h1>
-  <p class="lede">What we build, in what order, and what we deliberately leave alone. It follows the expansion plan: package what already exists, then invest engineering only where it compounds.</p>
-  <span class="draft">DRAFT · targets and owners still to be filled in</span>
+  <div class="eyebrow">Prembly · 2027 Product Direction</div>
+  <h1>From verification APIs to digital trust infrastructure</h1>
+  <p class="lede">In 2027, Prembly builds toward becoming the infrastructure on which institutions establish identity, assess risk, make decisions and maintain compliance across the customer lifecycle.</p>
+  <div class="meta">Product &amp; Engineering · December 2026 · Strategy working draft</div>
 
-  <section id="why">
-    <h2>Why 2027 is a packaging year, then a platform year</h2>
-    <p class="sub">The expansion plan is clear that the core product is already built and sector agnostic. 2027 product work should support that, not fight it.</p>
+  <section id="direction" style="border-top:none;margin-top:36px;padding-top:0">
+    <h2>Executive direction</h2>
+    <p>Our evolution is not a departure from identity verification. It is an expansion of the value we deliver on top of our existing identity foundation.</p>
+    <p>The architecture has <strong>three business pillars</strong> (Identity Verification, Risk Intelligence, Compliance), powered by <strong>two horizontal engines</strong> (Sandra AI and Rulebook), supported by <strong>one shared Data &amp; Intelligence Infrastructure</strong>. Customers can consume individual services or assemble them into integrated workflows on a unified platform.</p>
+    <p>2027 priorities: protect and grow the verification business, deepen fraud and compliance adoption, productize reusable intelligence and decisioning, and establish recurring revenue beyond individual verification requests. Measurable customer outcomes, reliability, trust and gross margin come before the number of products launched.</p>
+    <div class="note"><p><strong>Status:</strong> proposed direction for leadership alignment. The architecture is the agreed conceptual starting point from the product discussion. Availability, maturity, commercial readiness and funding of individual capabilities must be validated. Quarterly milestones and metrics are proposals, not approved commitments or forecasts.</p></div>
+  </section>
+
+  <section id="objectives">
+    <h2>1. Strategic objectives</h2>
     <div class="grid g3">
-      <div class="card"><span class="tag">Starting point</span><h3>Core is built</h3>
-        <p>KYC, KYB, AML screening, background checks, FraudBank, fraud monitoring and workflows are live in Sandra today.</p></div>
-      <div class="card"><span class="tag">Forcing function</span><h3>Regulation</h3>
-        <p>The CBN Baseline Standards push banks toward fewer, more complete compliance vendors. That favours a consolidated platform.</p></div>
-      <div class="card"><span class="tag">The gap</span><h3>Packaging and network</h3>
-        <p>Sector solutions, consortium sharing and a cross sector graph are the missing layers. They need product work, not new verification primitives.</p></div>
+      <div class="card"><span class="tag">Defend</span><h3>The core</h3><p>Improve verification coverage, accuracy, reliability, integration experience and unit economics.</p></div>
+      <div class="card"><span class="tag">Expand</span><h3>Customer value</h3><p>Turn point in time verification into lifecycle risk assessment, policy based decisioning, monitoring and investigation.</p></div>
+      <div class="card"><span class="tag">Unify</span><h3>The platform</h3><p>Reuse common identity, data, policy, workflow and intelligence capabilities across all three pillars.</p></div>
+      <div class="card"><span class="tag">Differentiate</span><h3>Durably</h3><p>Develop governed relationship intelligence, fraud signals and evidence based AI that improve with validated feedback.</p></div>
+      <div class="card"><span class="tag">Grow</span><h3>Recurring revenue</h3><p>Enable modular consumption and enterprise packages without unnecessary platform complexity.</p></div>
     </div>
   </section>
 
-  <section id="bets">
-    <h2>Three product bets</h2>
-    <p class="sub">Taken from the three flagship products in the expansion plan. Each gets a 2027 outcome, not just a name.</p>
+  <section id="architecture">
+    <h2>2. Product architecture</h2>
+    <p>Three business pillars. Two core engines. One intelligence foundation. Multiple access channels. This is a logical architecture, not a rule that every request passes through every layer.</p>
+
+    <h4>2.1 Business solutions: what customers buy</h4>
     <div class="grid g3">
-      <div class="card"><span class="tag">Bet 1</span><h3>Compliance OS</h3>
-        <p>One API and one dashboard for KYC, KYB, AML, sanctions, onboarding, audit and reporting.</p>
-        <ul><li>Unified case view across verification, AML and fraud</li><li>Audit trail and regulator ready reporting</li><li>Rule, threshold and workflow configuration without engineers</li></ul></div>
-      <div class="card"><span class="tag">Bet 2</span><h3>Fraud Consortium Network</h3>
-        <p>Institutions contribute and consume fraud intelligence in a privacy compliant way, built on FraudBank.</p>
-        <ul><li>Contribution and consumption APIs</li><li>Consent, data sharing and governance controls</li><li>Member level hit reporting to prove value</li></ul></div>
-      <div class="card"><span class="tag">Bet 3</span><h3>Trust Graph</h3>
-        <p>A cross sector layer linking people, businesses, devices, transactions and risk signals.</p>
-        <ul><li>Entity resolution across existing verification data</li><li>Customer 360 backed by the graph</li><li>Start narrow: people and business links first</li></ul></div>
+      <div class="card"><span class="tag">Pillar 1</span><h3>Identity Verification</h3>
+        <p><strong>Establish authenticity.</strong> KYC, KYB, biometrics and background checks remain the entry point.</p>
+        <p>Focus: consistent results, authoritative source coverage, onboarding conversion, liveness and document quality, reusable verification evidence.</p></div>
+      <div class="card"><span class="tag">Pillar 2</span><h3>Risk Intelligence</h3>
+        <p><strong>Understand exposure.</strong> Fraud Intelligence, Credit Decisioning, Counterparty Risk, Risk Scoring and Device Intelligence.</p>
+        <p>Fraud stays a prominent commercial category. Credit decisioning is distinct from fraud detection and needs proper financial data, validated models and lender policies.</p></div>
+      <div class="card"><span class="tag">Pillar 3</span><h3>Compliance</h3>
+        <p><strong>Support obligations.</strong> AML Screening, Transaction Monitoring, Regulatory Intelligence and Compliance Tracker.</p>
+        <p>Prembly supports compliance outcomes. It does not guarantee regulatory compliance.</p></div>
     </div>
+
+    <h4>2.2 Intelligence &amp; Decisioning: how value is delivered</h4>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Engine</span><h3>Sandra AI: Intelligence Engine</h3>
+        <p>AI/ML models, predictive intelligence, reasoning, agents and orchestration turn permitted evidence into scores, insights, investigations and recommendations. The MCP Server lets external agents discover and invoke approved tools.</p>
+        <p>Sandra is more than a chatbot. Model services should also be independently callable where appropriate.</p></div>
+      <div class="card"><span class="tag">Engine</span><h3>Rulebook: Policy &amp; Decision Engine</h3>
+        <p>Business rules, policies, thresholds and decision workflows become repeatable, auditable decisions. Must support versioned policies, simulation, approval, effective dates, reason codes, escalation and rollback.</p>
+        <p>Consumable independently or embedded in the business solutions.</p></div>
+    </div>
+    <div class="note"><p><strong>Operating boundary:</strong> Sandra assesses what the evidence suggests. Rulebook applies approved policy. Sandra may recommend a policy change, but must not silently override a rule or authorize an action outside its permissions. Deterministic verification and policy execution should not require an LLM.</p></div>
+
+    <h4>2.3 Data &amp; Intelligence Infrastructure: what Prembly knows</h4>
+    <div class="grid g3">
+      <div class="card"><h3>Trust Graph</h3><p>Connects identities, organizations, devices and permitted relationships for network intelligence and fraud investigation.</p></div>
+      <div class="card"><h3>Customer 360</h3><p>Aggregates authorized customer context and activity into a reusable entity profile.</p></div>
+      <div class="card"><h3>Vault</h3><p>Protected management of sensitive records, documents and evidence.</p></div>
+      <div class="card"><h3>OSINT</h3><p>Enriches investigations with public source information, subject to lawful purpose and provenance.</p></div>
+      <div class="card"><h3>Govt Database</h3><p>Connects to authorized authoritative identity and business sources.</p></div>
+      <div class="card"><h3>Fraud Bank</h3><p>Manages confirmed and appropriately contributed fraud intelligence, with provenance, confidence and dispute handling.</p></div>
+      <div class="card"><h3>Entity Resolution</h3><p>Matches and deduplicates records while preserving uncertainty and avoiding false merges.</p></div>
+      <div class="card"><h3>Data Storage</h3><p>Persistence, retrieval, lifecycle and tenant aware retention. Storage is infrastructure; it does not mean every dataset can be exposed commercially.</p></div>
+    </div>
+
+    <h4>2.4 Shared control plane</h4>
+    <p>A proposed cross cutting layer: tenant isolation, authentication, authorization, API and tool credentials, consent and purpose controls, source entitlements, policy versions, metering, billing, audit logs, observability, secrets management and data lifecycle controls. These are platform requirements, not an additional business pillar.</p>
+  </section>
+
+  <section id="operation">
+    <h2>3. How the architecture operates</h2>
+    <p>A request enters through a dashboard, API, SDK, partner integration or MCP tool. The platform checks tenant permissions, product entitlements and permitted data use. The solution invokes authoritative sources or internal services, resolves the entity and stores only evidence authorized for retention. Sandra or a dedicated model interprets signals where a risk assessment is needed. Rulebook evaluates configured policy where a decision is needed, and returns an outcome, reasons and an audit reference.</p>
+    <h4>The Trust Loop</h4>
+    <div class="loop"><span>verify</span><i>→</i><span>assess</span><i>→</i><span>decide</span><i>→</i><span>monitor</span><i>→</i><span>respond</span><i>→</i><span>learn</span></div>
+    <p>The loop creates continuing customer value rather than a single billable event.</p>
+    <h4>Example: a digital bank's customer lifecycle</h4>
+    <ol>
+      <li><strong>Onboarding.</strong> KYC, KYB or biometrics verify the applicant. Entity Resolution reconciles records; Vault retains permitted evidence.</li>
+      <li><strong>Risk assessment.</strong> Fraud Bank, Trust Graph and Device Intelligence surface fraud signals. Sandra or a specialist model produces an assessment with evidence and confidence.</li>
+      <li><strong>Compliance screening.</strong> AML screening and relevant OSINT assess sanctions, PEP and other signals. Potential matches are escalated, not treated as confirmed.</li>
+      <li><strong>Decision.</strong> Rulebook applies the bank's approved policies and returns approve, decline or review, with reason codes and evidence.</li>
+      <li><strong>Credit application.</strong> Authorized financial inputs and validated credit models support underwriting. Rulebook applies the lender's policy. Adverse decisions require explanation and oversight.</li>
+      <li><strong>Ongoing monitoring.</strong> Transaction events and risk changes trigger screening, alerts and policy workflows. Sandra helps investigators prioritize and resolve cases.</li>
+      <li><strong>Feedback.</strong> Verified outcomes improve authorized records, model evaluation and policies. Cross tenant use needs a separate lawful and contractual basis.</li>
+    </ol>
+  </section>
+
+  <section id="channels">
+    <h2>4. Customer experience and distribution</h2>
+    <p>The same capabilities are reachable through several channels with consistent entitlements, pricing and audit trails. Customers can start at any commercially supported entry point without buying the full stack.</p>
+    <div class="grid g2">
+      <div class="card"><span class="tag">4.1</span><h3>Dashboard and SaaS workspaces</h3><p>Role specific workspaces for onboarding teams, risk and fraud analysts, compliance officers and administrators. Verification, investigations, case management, policy configuration, monitoring and reporting with minimal integration. Platform subscriptions plus relevant usage; seats only where they reflect incremental value.</p></div>
+      <div class="card"><span class="tag">4.2</span><h3>APIs, SDKs and integrations</h3><p>Modular verification, device, fraud, screening, risk and decisioning APIs. Consistent documentation, sandbox, SDKs, webhooks, errors, idempotency and usage reporting. Reusable integration patterns with partner and customer systems.</p></div>
+      <div class="card"><span class="tag">4.3</span><h3>Sandra AI and MCP</h3><p>Business users ask Sandra to investigate an alert, assess a counterparty, explain a risk signal or prepare a report. External agents invoke authorized tools through MCP. Least privilege, explicit scopes, tenant bound credentials, logging, and approval for consequential actions. Source grounded evidence and uncertainty; no unrestricted data retrieval.</p></div>
+      <div class="card"><span class="tag">4.4</span><h3>Enterprise deployment</h3><p>Dedicated environments, private deployments or on premise components when security and residency needs justify them. Standardize deployment options and support commitments instead of unique codebases per client. Quote implementation, hosting, licensing and support separately where warranted.</p></div>
+    </div>
+  </section>
+
+  <section id="commercial">
+    <h2>5. Commercial architecture</h2>
+    <p>The three pillars stay as the customer facing business domains. Sandra AI, Rulebook and selected infrastructure services are separately consumable platform capabilities, not extra verticals. The proposed commercial organization is <strong>Prembly Solutions, Prembly Intelligence, Prembly Decisioning and Prembly Infrastructure</strong>. Final packaging and naming should be tested with customers.</p>
+
+    <h4>5.1 Business solution monetization</h4>
+    <ul>
+      <li><strong>Identity Verification:</strong> KYC and KYB per completed verification or committed volume; biometrics per verification or authentication; background checks per completed report.</li>
+      <li><strong>Risk Intelligence:</strong> fraud and device assessments per check or session; risk scores and counterparty reports per assessment; credit decisioning per assessment or completed decision, with enterprise minimums where appropriate.</li>
+      <li><strong>Compliance:</strong> AML screening per check or monitored entity; transaction monitoring by event volume or committed tier; Regulatory Intelligence and Compliance Tracker as recurring subscriptions.</li>
+    </ul>
+    <h4>5.2 Intelligence and decisioning monetization</h4>
+    <ul>
+      <li><strong>Sandra AI:</strong> subscription for analyst workspaces, metered investigations or agent executions, selected model inferences, custom enterprise licensing. Define completion and cost limits before charging.</li>
+      <li><strong>Rulebook:</strong> platform fee for policy management and versioning; usage tiers for executed decisions or workflows; enterprise licensing for dedicated environments or advanced governance.</li>
+      <li><strong>MCP Server:</strong> meter the underlying authorized tool calls with the same entitlement and billing model as API use. Avoid duplicate charges for the same operation.</li>
+    </ul>
+    <h4>5.3 Infrastructure monetization</h4>
+    <ul>
+      <li><strong>Trust Graph:</strong> permitted relationship queries, network assessments and investigations; enterprise licensing when justified.</li>
+      <li><strong>Customer 360:</strong> active entity profiles and ongoing enrichment, with volume tiers.</li>
+      <li><strong>Vault:</strong> secure record management, retention and storage tiers, plus enterprise controls.</li>
+      <li><strong>OSINT and Govt Database:</strong> authorized investigation or intelligence report; permitted verification lookups, subject to source terms.</li>
+      <li><strong>Fraud Bank and Entity Resolution:</strong> screening, monitoring and approved consortium participation; resolved entities or batch processing.</li>
+      <li><strong>Data Storage:</strong> dedicated storage and retention only when a distinct enterprise service is contracted; otherwise recover costs through product pricing.</li>
+    </ul>
+    <div class="note"><p><strong>Commercial rule:</strong> monetize authorized access, derived intelligence, processing, automation and operational outcomes, not unrestricted resale of personal information. Every product needs a defined cost to serve, customer value, billing units, entitlements and margin before release.</p></div>
+
+    <h4>5.4 Six revenue engines</h4>
+    <div class="grid g3">
+      <div class="card"><h3>Verification</h3><p>Per verification</p></div>
+      <div class="card"><h3>Intelligence</h3><p>Per assessment</p></div>
+      <div class="card"><h3>Decisioning</h3><p>Per decision</p></div>
+      <div class="card"><h3>Monitoring</h3><p>Recurring usage</p></div>
+      <div class="card"><h3>AI and automation</h3><p>Per task or subscription</p></div>
+      <div class="card"><h3>Platform and licensing</h3><p>Recurring subscription or annual license</p></div>
+    </div>
+    <p style="margin-top:14px">Use committed volume tiers, bundled allowances and overages where they simplify procurement.</p>
+
+    <h4>5.5 Land and expand</h4>
+    <p>Land through identity verification, enrich with fraud, device and risk signals, automate using Rulebook, extend into ongoing compliance monitoring, then embed Sandra AI, Trust Graph, Vault and enterprise services. Existing customers are the first cross sell audience. Package around real workflows such as digital onboarding, fraud investigation and AML monitoring, not internal components alone.</p>
+
+    <h4>Illustrative economics (hypothetical)</h4>
+    <table>
+      <thead><tr><th>Line</th><th class="num">Monthly volume</th><th class="num">Price</th><th class="num">Revenue</th></tr></thead>
+      <tbody>
+        <tr><td>Verifications</td><td class="num">100,000</td><td class="num">$0.10</td><td class="num">$10,000</td></tr>
+        <tr><td>Fraud assessments</td><td class="num">100,000</td><td class="num">$0.05</td><td class="num">$5,000</td></tr>
+        <tr><td>AML screenings</td><td class="num">100,000</td><td class="num">$0.03</td><td class="num">$3,000</td></tr>
+        <tr><td>Monitored transactions</td><td class="num">1,000,000</td><td class="num">$0.005</td><td class="num">$5,000</td></tr>
+        <tr><td>Decisions</td><td class="num">100,000</td><td class="num">$0.02</td><td class="num">$2,000</td></tr>
+        <tr><td>Credit assessments</td><td class="num">10,000</td><td class="num">$0.25</td><td class="num">$2,500</td></tr>
+        <tr><td>AI investigations</td><td class="num">500</td><td class="num">$1.00</td><td class="num">$500</td></tr>
+        <tr><td>Platform subscription</td><td class="num">1</td><td class="num">$2,000</td><td class="num">$2,000</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td></td><td></td><td class="num">$30,000 (3.0× verification only)</td></tr></tfoot>
+    </table>
+    <p style="margin-top:12px;font-size:13.5px">Hypothetical prices and volumes, not approved rates, projected results or margins. Actual packages may bundle overlapping charges.</p>
   </section>
 
   <section id="roadmap">
-    <h2>Quarterly roadmap</h2>
-    <p class="sub">Sequenced to match the sector phases in the expansion plan. Treat themes as the commitment and items as proposals.</p>
+    <h2>6. Proposed 2027 execution roadmap</h2>
+    <p>Sequence investments around validated demand, reuse and commercialization. Quarter boundaries are planning assumptions; confirm scope, owners, dependencies and capacity in Q1 planning. Classify existing capabilities as generally available, beta, pilot or research before committing to launches.</p>
+
+    <div class="card" style="margin-top:20px"><span class="tag">Q1</span><h3>Establish the foundation</h3>
+      <ul>
+        <li>Inventory all products and endpoints, map them to the three pillars, assign owners, find duplication, baseline reliability, revenue and unit economics.</li>
+        <li>Define canonical entity identifiers, event contracts, evidence schemas, access policies, audit requirements and metering architecture. Design the migration path for existing customers.</li>
+        <li>Prioritize KYC/KYB reliability and fraud/device signal integration; scope Rulebook's versioned policy execution and Sandra's first evidence grounded analyst workflows.</li>
+        <li>Recruit design partners for onboarding, fraud and AML workflows. Agree outcome metrics, data rights and pilot acceptance criteria.</li>
+      </ul>
+      <div class="gate"><p><strong>Exit gate:</strong> agreed capability inventory, platform architecture, prioritized backlog, measurable baseline and committed design partners.</p></div></div>
+
+    <div class="card" style="margin-top:16px"><span class="tag">Q2</span><h3>Integrate and productize</h3>
+      <ul>
+        <li>Deliver an integrated onboarding and risk workflow using verification, fraud/device signals and Rulebook, keeping independent API consumption.</li>
+        <li>Introduce or mature shared Customer 360, Entity Resolution and Vault services for the selected workflows; set approved evidence and retention rules.</li>
+        <li>Pilot Sandra investigation assistance with sources, confidence, audit logs and review. Standardize MCP tool contracts, authorization and metering.</li>
+        <li>Test commercial packaging, usage reporting and migration with design partners.</li>
+      </ul>
+      <div class="gate"><p><strong>Exit gate:</strong> the end to end workflow meets agreed reliability, decision reproducibility, data protection and pilot customer value thresholds.</p></div></div>
+
+    <div class="card" style="margin-top:16px"><span class="tag">Q3</span><h3>Extend across the lifecycle</h3>
+      <ul>
+        <li>Expand transaction monitoring and AML case management using Rulebook scenarios and Sandra assisted investigations.</li>
+        <li>Pilot Trust Graph and Fraud Bank enrichment with validated match quality and explicit participation controls; add OSINT only where appropriate.</li>
+        <li>Pilot credit decisioning with a qualified lender and authorized financial inputs; validate accuracy, fairness, explainability and human review before broader commercialization.</li>
+        <li>Launch cross sell campaigns and usage tiers for proven solutions; improve developer experience and enterprise deployment readiness.</li>
+      </ul>
+      <div class="gate"><p><strong>Exit gate:</strong> monitored lifecycle workflows and risk intelligence pilots show measurable value, acceptable error rates and a viable cost to serve.</p></div></div>
+
+    <div class="card" style="margin-top:16px"><span class="tag">Q4</span><h3>Scale what works</h3>
+      <ul>
+        <li>Generalize proven integrations and policy templates, improve performance and resilience, expand adoption across eligible markets.</li>
+        <li>Commercialize validated Sandra and Rulebook offerings independently where demand supports it; mature recurring monitoring and enterprise packages.</li>
+        <li>Review pricing, contribution margin, multi product adoption and retention. Retire duplicated or low value capabilities with a customer migration plan.</li>
+        <li>Publish the 2028 investment plan based on validated outcomes, product economics, compliance readiness and capacity.</li>
+      </ul>
+      <div class="gate"><p><strong>Exit gate:</strong> repeatable sales and deployment motion for validated products, documented platform SLOs and a measured 2028 investment thesis.</p></div></div>
+  </section>
+
+  <section id="measures">
+    <h2>7. Success measures and operating cadence</h2>
+    <div class="note"><p><strong>Proposed north star:</strong> monthly active institutions completing at least two distinct trust workflows in production. A workflow counts only when it delivers a meaningful customer outcome, not when it is merely configured or tested. Pair it with revenue and gross margin measures.</p></div>
     <table>
-      <thead><tr><th>Quarter</th><th>Theme</th><th>Product focus</th><th>Exit signal</th></tr></thead>
+      <thead><tr><th>Area</th><th>Measures</th></tr></thead>
       <tbody>
-        <tr><td>Q1 2027</td><td>Consolidate</td><td>Unified case view, audit trail hardening, billing and usage reporting for enterprise accounts.</td><td>First banks running KYC, AML and fraud from one workspace.</td></tr>
-        <tr><td>Q2 2027</td><td>Package</td><td>Sector solutions for consumer goods, industrial and oil and gas built from KYB and background checks. Workflow templates per sector.</td><td>Two sector case studies live and referenceable.</td></tr>
-        <tr><td>Q3 2027</td><td>Connect</td><td>Fraud Consortium Network beta. Claims fraud intelligence for insurance on top of FraudBank.</td><td>Multiple institutions contributing and consuming signals.</td></tr>
-        <tr><td>Q4 2027</td><td>Compound</td><td>Trust Graph v1 behind Customer 360. Shareholder identity layer pilot for capital markets.</td><td>Graph lookups measurably improving decision quality.</td></tr>
+        <tr><td>Commercial</td><td>Net revenue retention, revenue per active customer, multi pillar attach rate, recurring revenue share, gross margin by product, qualified pipeline conversion.</td></tr>
+        <tr><td>Identity</td><td>Verification completion and accuracy by source and market, p95 latency, availability, cost per successful verification, integration time.</td></tr>
+        <tr><td>Risk</td><td>Fraud detection precision and recall where labels exist, false positive rate, time to investigate, device and graph signal coverage, validated loss reduction.</td></tr>
+        <tr><td>Compliance</td><td>Screening and monitoring coverage, alert review time, false positive rate, evidence completeness.</td></tr>
+        <tr><td>Rulebook</td><td>Production decisions, reproducibility, policy deployment lead time, version coverage, decision latency.</td></tr>
+        <tr><td>Sandra AI</td><td>Grounded task completion, analyst time saved, human escalation rate, unsupported claims, per task cost, unauthorized action incidents.</td></tr>
+        <tr><td>Infrastructure</td><td>Entity resolution accuracy, data freshness, source reliability, permission coverage, deletion and retention adherence, security incidents.</td></tr>
       </tbody>
     </table>
+    <p style="margin-top:14px">Baseline everything in Q1. Product, Engineering, Data, R&amp;D and commercial leadership agree numeric targets, definitions and owner accountability rather than inventing targets without baselines. Review product health weekly, portfolio and revenue monthly, priorities quarterly.</p>
   </section>
 
-  <section id="principles">
-    <h2>Product principles</h2>
-    <div class="grid g4" style="margin-top:20px">
-      <div class="card"><h3>Repackage first</h3><p>If a sector need can be met by templates and configuration, do that before writing new services.</p></div>
-      <div class="card"><h3>One platform</h3><p>No sector gets a forked codebase. Differences live in workflows, rules and copy.</p></div>
-      <div class="card"><h3>Prove value in product</h3><p>Every network feature shows the customer what it caught or saved.</p></div>
-      <div class="card"><h3>Privacy by design</h3><p>Data sharing needs consent and governance built in before any consortium launch.</p></div>
-    </div>
-  </section>
-
-  <section id="metrics">
-    <h2>Success measures</h2>
-    <p class="sub">Metrics to track. Targets are intentionally blank until finance and sales agree numbers.</p>
-    <table>
-      <thead><tr><th>Measure</th><th>Why it matters</th><th>2027 target</th></tr></thead>
-      <tbody>
-        <tr><td>Products per enterprise account</td><td>Shows Compliance OS consolidation is working.</td><td>TBD</td></tr>
-        <tr><td>Consortium member count</td><td>Network value compounds with membership.</td><td>TBD</td></tr>
-        <tr><td>Verification volume per client</td><td>Core transactional revenue driver.</td><td>TBD</td></tr>
-        <tr><td>Time to onboard a new sector client</td><td>Tests whether repackaging beats rebuilding.</td><td>TBD</td></tr>
-        <tr><td>Fraud caught via network signals</td><td>Proves the consortium to buyers.</td><td>TBD</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="risks">
-    <h2>Risks</h2>
-    <table class="risk" style="margin-top:20px">
-      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
-      <tbody>
-        <tr><td>Consortium cold start: little value until enough members join</td><td>Seed with a small founding group of banks and share anonymised hit data early.</td></tr>
-        <tr><td>Data sharing and privacy regulation</td><td>Legal review and consent model before beta, not after.</td></tr>
-        <tr><td>Sector requests pull engineering into one off builds</td><td>Hold the repackage first rule and review exceptions monthly.</td></tr>
-        <tr><td>Trust Graph scope creep</td><td>Ship people and business links first, add devices and transactions later.</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="open">
-    <h2>Open decisions</h2>
-    <p class="sub">Things this draft cannot settle on its own.</p>
+  <section id="guardrails">
+    <h2>8. Guardrails and strategic boundaries</h2>
     <div class="grid g3">
-      <div class="card q"><span class="tag">Decide</span><h3>Engineering capacity</h3><p>Is the team sized to run Compliance OS, the consortium and the graph in parallel, or do we stagger them?</p></div>
-      <div class="card q"><span class="tag">Decide</span><h3>Market scope</h3><p>Does 2027 product work serve Nigeria only, or the emerging market plan too? That changes data residency and localisation work.</p></div>
-      <div class="card q"><span class="tag">Decide</span><h3>Owners and targets</h3><p>Each bet needs a named owner and a number before this is a plan rather than a direction.</p></div>
+      <div class="card"><span class="tag">Data</span><h3>Governance first</h3><p>A prerequisite, not a later feature. Purpose limitation, documented source rights, lawful collection, retention and deletion, access logging, tenant isolation, provenance and correction. Fraud Bank and Trust Graph must separate suspected from confirmed signals and support disputes. Do not assume customer data can be shared across institutions or used to train models.</p></div>
+      <div class="card"><span class="tag">AI and credit</span><h3>Evaluated and reviewed</h3><p>Model evaluation, drift and bias monitoring, evidence grounded explanations, restricted tool execution, policy versioning and human review. Validate jurisdiction specific requirements with legal and compliance before release. Never present an AI inference as authoritative fact.</p></div>
+      <div class="card"><span class="tag">Scope</span><h3>Stay modular</h3><p>Do not chase unrelated cybersecurity categories to enter a market. Do not make every request depend on Sandra, duplicate policy engines inside each product, expose raw restricted data, or build custom variants without a repeatable product rationale.</p></div>
     </div>
   </section>
 
-  <p class="foot">Built from the Prembly Strategic Expansion Plan. Update this page as targets and owners are agreed.</p>
+  <section id="decisions">
+    <h2>9. Leadership decisions and next steps</h2>
+    <ol>
+      <li>Ratify the three pillar structure and the responsibilities of Sandra AI, Rulebook and shared infrastructure.</li>
+      <li>Approve the product inventory and maturity classification; name accountable leads and funding for each priority.</li>
+      <li>Choose initial design partner workflows and confirm demand, data permissions and commercial viability.</li>
+      <li>Agree platform architecture, common controls, billing units and migration principles before expanding product breadth.</li>
+      <li>Set Q1 baselines and quarterly targets with Product, Engineering, Data, R&amp;D, Sales, Finance and Compliance; turn the roadmap into funded initiatives and PRDs.</li>
+    </ol>
+    <h4>Closing direction</h4>
+    <p>Prembly should be the infrastructure institutions rely on to know who they are dealing with, understand the associated risk, apply their policies and maintain compliance. In 2027, the objective is to turn the existing verification foundation into a coherent platform that earns more recurring value from each customer while staying trustworthy, modular and commercially disciplined.</p>
+  </section>
+
+  <p class="foot">Source basis: Prembly Product Structure diagram from the December 2026 product discussion and the accompanying architecture and commercialization discussion. This document proposes implementation, sequencing, packaging and measurement; it does not represent verified production status or an approved financial plan.</p>
 </div>
 </body>
 </html>
