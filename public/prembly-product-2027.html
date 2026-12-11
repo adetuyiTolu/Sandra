@@ -75,6 +75,42 @@
   .box.eng { background:#17766d; border-color:#17766d; color:#fff; }
   .box.eng h3 em { color:rgba(255,255,255,.75); }
   .box.eng .ck { color:rgba(255,255,255,.92); } .box.eng .ck li::before { border-color:#fff; }
+
+  /* architecture, v2 */
+  .a2slide h2 { margin-bottom:clamp(8px,1.6vh,14px); }
+  .ic { width:1em; height:1em; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .a2b { width:30px; height:30px; border-radius:7px; background:var(--brand); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:17px; position:absolute; top:10px; right:10px; }
+  .a2row { display:grid; grid-template-columns:190px 1fr; gap:22px; align-items:center; }
+  .a2lab { display:flex; flex-direction:column; line-height:1.25; }
+  .a2lab .a2n { color:var(--brand); font-size:24px; font-weight:700; line-height:1.1; }
+  .a2lab .a2nm { color:var(--brand-dark); font-size:15px; font-weight:700; margin-top:2px; }
+  .a2lab span { color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .a2gap { display:grid; grid-template-columns:190px 1fr; gap:22px; height:clamp(14px,2.6vh,22px); }
+  .a2arr { grid-column:2; display:flex; align-items:center; justify-content:center; color:var(--brand); font-size:15px; }
+  .a2tiles6 { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+  .a2t { border:1px solid var(--brand); border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:clamp(54px,9.2vh,72px); font-size:13px; font-weight:600; color:var(--brand-dark); text-align:center; line-height:1.2; padding:6px 4px; }
+  .a2t .ic { font-size:20px; }
+  .a2g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } .a2g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .a2card { position:relative; border:1px solid var(--brand); border-radius:6px; padding:clamp(8px,1.5vh,12px) 14px clamp(8px,1.4vh,12px); }
+  .a2card h3 { font-size:15.5px; font-weight:700; color:var(--brand-dark); margin-bottom:clamp(3px,.8vh,6px); padding-right:36px; line-height:1.2; }
+  .a2card h3 em { display:block; font-style:normal; font-weight:400; font-size:12.5px; color:var(--muted); margin-top:1px; }
+  .a2c { list-style:none; font-size:13.5px; line-height:1.5; color:var(--ink); }
+  .a2c li { position:relative; padding-left:19px; }
+  .a2c li::before { content:""; position:absolute; left:3px; top:.42em; width:4px; height:8px; border:solid var(--brand); border-width:0 2px 2px 0; transform:rotate(40deg); }
+  .a2c.two { display:grid; grid-template-columns:1fr 1fr; column-gap:10px; grid-auto-flow:column; grid-template-rows:repeat(3,auto); }
+  .a2d4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .a2d { border:1px solid var(--brand); border-radius:6px; display:flex; align-items:center; gap:10px; padding:0 12px; min-height:clamp(30px,5vh,40px); font-size:13px; font-weight:600; color:var(--brand-dark); line-height:1.2; }
+  .a2d .ic { font-size:19px; }
+  @media (max-width:900px){
+    .a2tiles6 { grid-template-columns:repeat(3,1fr); }
+    .a2row, .a2gap { grid-template-columns:1fr; gap:8px; } .a2arr { grid-column:1; }
+    .a2row { align-items:stretch; margin-bottom:6px; } .a2lab { flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:2px 10px; } .a2lab span { margin:0; }
+    .a2gap { height:16px; }
+  }
+  @media (max-width:640px){
+    .a2g3, .a2g2 { grid-template-columns:1fr; } .a2c.two { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; }
+    .a2d4 { grid-template-columns:repeat(2,1fr); } .a2tiles6 { grid-template-columns:repeat(2,1fr); }
+  }
   .agrees { border-top:1px solid var(--line); }
   .ag { all:unset; box-sizing:border-box; display:flex; gap:16px; align-items:flex-start; width:100%; padding:clamp(7px,1.5vh,14px) 0; border-bottom:1px solid var(--line); cursor:pointer; }
   .ag:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
@@ -253,6 +289,7 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></symbol><symbol id="i-Code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></symbol><symbol id="i-Layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></symbol><symbol id="i-Server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></symbol><symbol id="i-Bot" viewBox="0 0 24 24"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></symbol><symbol id="i-Puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"></path></symbol><symbol id="i-ScanFace" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></symbol><symbol id="i-ShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-Sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></symbol><symbol id="i-Network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></symbol><symbol id="i-Users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol><symbol id="i-Shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></symbol><symbol id="i-Globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol><symbol id="i-Landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></symbol><symbol id="i-Database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></symbol><symbol id="i-Combine" viewBox="0 0 24 24"><path d="M10 18H5a3 3 0 0 1-3-3v-1"></path><path d="M14 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"></path><path d="M20 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"></path><path d="m7 21 3-3-3-3"></path><rect x="14" y="14" width="8" height="8" rx="2"></rect><rect x="2" y="2" width="8" height="8" rx="2"></rect></symbol><symbol id="i-Cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></symbol><symbol id="i-ArrowUpDown" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></symbol><symbol id="i-ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></symbol></defs></svg>
 <header>
   <div class="logo">prembly<b>2027 Product Plan · Draft</b></div>
   <div class="bar"><i id="fill"></i></div>
@@ -272,33 +309,23 @@
   </div>
 </section>
 
-<section class="step wide">
-  <div class="kicker">The architecture</div>
+<section class="step wide a2slide">
   <h2>Prembly product structure</h2>
-  <div class="arch">
-    <div class="layer">
-      <div class="lab"><span>1</span>Access layer</div>
-      <div class="body"><div class="tiles t6"><div>Dashboard</div><div>APIs</div><div>SDKs</div><div>MCP Server</div><div>Agents</div><div>Other integrations</div></div></div>
-    </div>
-    <div class="layer">
-      <div class="lab"><span>2</span>Business solutions</div>
-      <div class="body"><div class="grid3">
-        <div class="box"><h3>Identity Verification</h3><ul class="ck "><li>KYC</li><li>KYB</li><li>Biometrics</li><li>Background checks</li></ul></div>
-        <div class="box"><h3>Risk Intelligence</h3><ul class="ck "><li>Fraud Intelligence</li><li>Credit Decisioning</li><li>Counterparty Risk</li><li>Risk Scoring</li><li>Device Intelligence</li></ul></div>
-        <div class="box"><h3>Compliance</h3><ul class="ck "><li>AML Screening</li><li>Transaction Monitoring</li><li>Regulatory Intelligence</li><li>Compliance Tracker</li></ul></div>
-      </div></div>
-    </div>
-    <div class="layer">
-      <div class="lab"><span>3</span>Intelligence &amp; decisioning</div>
-      <div class="body"><div class="grid2">
-        <div class="box eng"><h3>Sandra SI<em>Intelligence engine</em></h3><ul class="ck two"><li>AI/ML Models</li><li>Predictive Intelligence</li><li>Reasoning</li><li>AI Agents</li><li>Orchestration</li><li>MCP Server</li></ul></div>
-        <div class="box eng"><h3>Rulebook<em>Policy &amp; decision engine</em></h3><ul class="ck two"><li>Business Rules</li><li>Policies</li><li>Thresholds</li><li>Decision Workflows</li><li>Policy Enforcement</li></ul></div>
-      </div></div>
-    </div>
-    <div class="layer">
-      <div class="lab"><span>4</span>Data &amp; intelligence infrastructure</div>
-      <div class="body"><div class="tiles t8"><div>Trust Graph</div><div>Customer 360</div><div>Vault</div><div>OSINT</div><div>Govt Database</div><div>Fraud Bank</div><div>Entity Resolution</div><div>Enterprise Data Network</div></div></div>
-    </div>
+  <div class="a2">
+    <div class="a2row"><div class="a2lab"><b class="a2n">01</b><b class="a2nm">Access Layer</b><span>How customers reach us</span></div><div class="a2body a2tiles6"><div class="a2t"><svg class="ic"><use href="#i-Monitor"/></svg><span>Dashboard</span></div><div class="a2t"><svg class="ic"><use href="#i-Code"/></svg><span>APIs</span></div><div class="a2t"><svg class="ic"><use href="#i-Layers"/></svg><span>SDKs</span></div><div class="a2t"><svg class="ic"><use href="#i-Server"/></svg><span>MCP Server</span></div><div class="a2t"><svg class="ic"><use href="#i-Bot"/></svg><span>Agents</span></div><div class="a2t"><svg class="ic"><use href="#i-Puzzle"/></svg><span>Other Integrations</span></div></div></div>
+    <div class="a2gap"><div class="a2arr"><svg class="ic"><use href="#i-ArrowUpDown"/></svg></div></div>
+    <div class="a2row"><div class="a2lab"><b class="a2n">02</b><b class="a2nm">Business Solutions</b><span>What customers buy</span></div><div class="a2body a2g3">
+      <div class="a2card"><h3>Identity Verification<span class="a2b"><svg class="ic"><use href="#i-ScanFace"/></svg></span></h3><ul class="a2c"><li>KYC</li><li>KYB</li><li>Biometrics</li><li>Background Checks</li></ul></div>
+      <div class="a2card"><h3>Risk Intelligence<span class="a2b"><svg class="ic"><use href="#i-Layers"/></svg></span></h3><ul class="a2c"><li>Fraud Intelligence</li><li>Credit Decisioning</li><li>Counterparty Risk</li><li>Risk Scoring</li><li>Device Intelligence</li></ul></div>
+      <div class="a2card"><h3>Compliance<span class="a2b"><svg class="ic"><use href="#i-ShieldCheck"/></svg></span></h3><ul class="a2c"><li>AML Screening</li><li>Transaction Monitoring</li><li>Regulatory Intelligence</li><li>Compliance Tracker</li></ul></div>
+    </div></div>
+    <div class="a2gap"><div class="a2arr"><svg class="ic"><use href="#i-ArrowUp"/></svg></div></div>
+    <div class="a2row"><div class="a2lab"><b class="a2n">03</b><b class="a2nm">Intelligence &amp; Decisioning</b><span>How value is delivered</span></div><div class="a2body a2g2">
+      <div class="a2card"><h3>Sandra SI<em>Intelligence Engine</em><span class="a2b"><svg class="ic"><use href="#i-Sparkles"/></svg></span></h3><ul class="a2c two"><li>AI/ML Models</li><li>Predictive Intelligence</li><li>Reasoning</li><li>AI Agents</li><li>Orchestration</li><li>MCP Server</li></ul></div>
+      <div class="a2card"><h3>Rulebook<em>Policy &amp; Decision Engine</em><span class="a2b"><svg class="ic"><use href="#i-BookOpen"/></svg></span></h3><ul class="a2c two"><li>Business Rules</li><li>Policies</li><li>Thresholds</li><li>Decision Workflows</li><li>Policy Enforcement</li></ul></div>
+    </div></div>
+    <div class="a2gap"><div class="a2arr"><svg class="ic"><use href="#i-ArrowUp"/></svg></div></div>
+    <div class="a2row"><div class="a2lab"><b class="a2n">04</b><b class="a2nm">Data &amp; Intelligence Infrastructure</b><span>What Prembly knows</span></div><div class="a2body a2d4"><div class="a2d"><svg class="ic"><use href="#i-Network"/></svg><span>Trust Graph</span></div><div class="a2d"><svg class="ic"><use href="#i-Users"/></svg><span>Customer 360</span></div><div class="a2d"><svg class="ic"><use href="#i-Shield"/></svg><span>Vault</span></div><div class="a2d"><svg class="ic"><use href="#i-Globe"/></svg><span>OSINT</span></div><div class="a2d"><svg class="ic"><use href="#i-Landmark"/></svg><span>Govt Database</span></div><div class="a2d"><svg class="ic"><use href="#i-Database"/></svg><span>Fraud Bank</span></div><div class="a2d"><svg class="ic"><use href="#i-Combine"/></svg><span>Entity Resolution</span></div><div class="a2d"><svg class="ic"><use href="#i-Cloud"/></svg><span>Enterprise Data Network</span></div></div></div>
   </div>
 </section>
 
