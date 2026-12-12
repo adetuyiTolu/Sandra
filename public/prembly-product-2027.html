@@ -220,6 +220,13 @@
     .s5 .note { background:#f3faf9; border:1px solid #d8ece9; border-radius:10px; padding:12px 18px; max-width:none; }
   }
   @media (min-width:901px) and (max-height:740px){ .s5 .a2d4.sd .a2d { min-height:28px !important; } .s5 .eng2 p { font-size:13.5px !important; } }
+  .d9 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px; }
+  .d9c { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid #e3ebea; border-radius:12px; padding:clamp(12px,2vh,18px) 16px; box-shadow:0 1px 2px rgba(23,118,109,.05),0 8px 20px rgba(23,118,109,.06); }
+  .d9c .a2b { position:static; flex:0 0 42px; width:42px; height:42px; border-radius:10px; font-size:22px; }
+  .d9c b { display:block; font-size:16px; font-weight:700; color:#1b2b2a; margin-bottom:2px; } .d9c div > span { display:block !important; color:var(--muted); font-size:14px !important; line-height:1.35 !important; }
+  .d9b { margin-top:clamp(12px,2.4vh,20px); padding:clamp(10px,1.8vh,16px) 22px; } .d9b b { font-size:18px; } .d9b span { font-size:15px; }
+  @media (min-width:901px) and (max-height:740px){ .d9 { gap:10px; } .d9c { padding:9px 14px; } .d9c div > span { font-size:13px !important; } .d9b { margin-top:10px; } }
+  @media (max-width:900px){ .d9 { grid-template-columns:1fr; } }
   @media (max-width:900px){
     .step.title0.on { grid-template-columns:1fr; }
     .t0r { padding:28px 24px 44px; } .t0t:nth-child(even) { transform:none; }
@@ -514,18 +521,18 @@
   <div class="kicker">What Prembly knows</div>
   <h2>One shared data infrastructure</h2>
   <p class="lead" style="max-width:none">The pillars and both engines draw on the same building blocks, so each one is built once.</p>
-  <div class="dir">
-    <div class="dr"><b>Trust Graph</b><span>Links identities, businesses and devices to spot fraud networks.</span></div>
-    <div class="dr"><b>Customer 360</b><span>One reusable profile per customer entity.</span></div>
-    <div class="dr"><b>Vault</b><span>Safe storage for sensitive records and evidence.</span></div>
-    <div class="dr"><b>Fraud Bank</b><span>Confirmed fraud intelligence with source and confidence.</span></div>
-    <div class="dr"><b>Govt Database</b><span>Authorized official identity and business sources.</span></div>
-    <div class="dr"><b>OSINT</b><span>Public source research for investigations.</span></div>
-    <div class="dr"><b>Enterprise Data Network</b><span>Approved enterprise data sources, under customer permissions.</span></div>
-    <div class="dr"><b>Regulatory Knowledge Base</b><span>Regulations and guidance that screening and policy draw on.</span></div>
-    <div class="dr"><b>Entity Resolution</b><span>Matches duplicate records without wrongly merging people.</span></div>
+  <div class="d9">
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Network"/></svg></span><div><b>Trust Graph</b><span>Links identities, businesses and devices to spot fraud networks.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Users"/></svg></span><div><b>Customer 360</b><span>One reusable profile per customer entity.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Shield"/></svg></span><div><b>Vault</b><span>Safe storage for sensitive records and evidence.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Globe"/></svg></span><div><b>OSINT</b><span>Public source research for investigations.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Landmark"/></svg></span><div><b>Govt Database</b><span>Authorized official identity and business sources.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Database"/></svg></span><div><b>Fraud Bank</b><span>Confirmed fraud intelligence with source and confidence.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Cloud"/></svg></span><div><b>Enterprise Data Network</b><span>Approved enterprise data sources, under customer permissions.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Scale"/></svg></span><div><b>Regulatory Knowledge Base</b><span>Regulations and guidance that screening and policy draw on.</span></div></div>
+    <div class="d9c"><span class="a2b"><svg class="ic"><use href="#i-Combine"/></svg></span><div><b>Entity Resolution</b><span>Matches duplicate records without wrongly merging people.</span></div></div>
   </div>
-  <div class="base thin"><h3>Shared control layer</h3><p>Permissions, consent, audit logs, metering and billing sit underneath all of it.</p></div>
+  <div class="onep d9b"><b>Shared control layer</b><span>Permissions, consent, audit logs, metering and billing sit underneath all of it.</span></div>
 </section>
 
 <section class="step wide">
