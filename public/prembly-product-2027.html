@@ -182,7 +182,9 @@
   @media (min-width:901px){
     .a2d4 { grid-template-columns:repeat(5,1fr); }
     .s5 .a2d4.sd .a2d:nth-child(-n+5) { border-top:0; }
-    .dir:not(.r3) { grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,auto); }
+    .dir:not(.r3) { grid-template-columns:repeat(5,1fr); grid-template-rows:none; grid-auto-flow:row; }
+    .dir:not(.r3) .dr:nth-child(8) { grid-column:span 2; }
+    .dir:not(.r3) .dr span { font-size:14px; line-height:1.4; } .dir:not(.r3) .dr b { font-size:15px; }
     .dir:not(.r3) { gap:10px 14px !important; }
     .dir:not(.r3) .dr { grid-template-columns:1fr; gap:3px; align-content:start; align-items:start; padding:clamp(8px,1.4vh,12px) 16px !important; }
     .a2d4 .a2d { font-size:12.5px; }
@@ -488,7 +490,7 @@
     <div class="dr"><b>Fraud Bank</b><span>Confirmed fraud intelligence with source and confidence.</span></div>
     <div class="dr"><b>Govt Database</b><span>Authorized official identity and business sources.</span></div>
     <div class="dr"><b>OSINT</b><span>Public source research for investigations.</span></div>
-    <div class="dr"><b>Enterprise Data Network</b><span>Connects approved enterprise data sources under customer permissions.</span></div>
+    <div class="dr"><b>Enterprise Data Network</b><span>Approved enterprise data sources, under customer permissions.</span></div>
     <div class="dr"><b>Regulatory Knowledge Base</b><span>Regulations and guidance that screening and policy draw on.</span></div>
     <div class="dr"><b>Entity Resolution</b><span>Matches duplicate records without wrongly merging people.</span></div>
   </div>
