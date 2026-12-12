@@ -191,6 +191,19 @@
   }
   .ag8 { gap:12px; } .ag8 .iv { padding:clamp(60px,8.4vh,72px) 16px clamp(10px,1.6vh,16px); } .ag8 .iv h3 { font-size:17px; margin:0 0 4px; } .ag8 .iv p { font-size:14px; line-height:1.4; }
   .ag8 .iv .a2b { top:16px; left:16px; width:42px; height:42px; font-size:22px; }
+  .p3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:6px; }
+  .p3c { background:#fff; border:1px solid #e3ebea; border-radius:12px; padding:clamp(16px,2.6vh,22px) 22px clamp(14px,2.4vh,20px); box-shadow:0 1px 2px rgba(23,118,109,.05),0 8px 20px rgba(23,118,109,.06); }
+  .p3h { display:flex; align-items:center; gap:12px; margin-bottom:clamp(8px,1.6vh,14px); }
+  .p3h .a2b { position:static; width:42px; height:42px; border-radius:10px; font-size:22px; }
+  .p3c .pn { color:var(--brand-dark); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .p3c h3 { font-size:22px; font-weight:700; letter-spacing:-.01em; margin-bottom:2px; } .p3c .pl { color:var(--muted); font-size:16px; margin-bottom:clamp(8px,1.6vh,14px); }
+  .p3l { list-style:none; margin:0; padding:0; border-top:1px solid #e3ebea; }
+  .p3l li { position:relative; padding:clamp(5px,1vh,9px) 0 clamp(5px,1vh,9px) 24px; border-bottom:1px solid #eef3f2; font-size:15.5px; color:#1b2b2a; }
+  .p3l li:last-child { border-bottom:0; }
+  .p3l li::before { content:""; position:absolute; left:4px; top:50%; width:5px; height:10px; margin-top:-8px; border:solid var(--brand); border-width:0 2px 2px 0; transform:rotate(40deg); }
+  .p3n { margin-top:clamp(12px,2.4vh,20px); background:#f3faf9; border:1px solid #d8ece9; border-radius:10px; padding:12px 18px; font-size:15px; color:var(--muted); }
+  @media (max-height:740px){ .p3l li { padding-top:4px; padding-bottom:4px; font-size:15px; } .p3c h3 { font-size:20px; } .p3h { margin-bottom:8px; } .p3c .pl { margin-bottom:8px; } }
+  @media (max-width:900px){ .p3 { grid-template-columns:1fr; } }
   @media (max-width:900px){
     .step.title0.on { grid-template-columns:1fr; }
     .t0r { padding:28px 24px 44px; } .t0t:nth-child(even) { transform:none; }
@@ -459,13 +472,13 @@
 <section class="step wide">
   <div class="kicker">What customers buy</div>
   <h2>Three business pillars</h2>
-  <p class="lead">Customers can buy one pillar or combine them. They never have to buy everything.</p>
-  <div class="pils">
-    <div class="pil"><span class="a2b"><svg class="ic"><use href="#i-ScanFace"/></svg></span><span class="pn">Pillar 1</span><h3>Identity Verification</h3><p class="pl">Establish authenticity.</p><div class="tags"><span>KYC</span><span>KYB</span><span>Biometrics</span><span>Background checks</span></div></div>
-    <div class="pil"><span class="a2b"><svg class="ic"><use href="#i-Layers"/></svg></span><span class="pn">Pillar 2</span><h3>Risk Intelligence</h3><p class="pl">Understand exposure.</p><div class="tags"><span>Fraud</span><span>Credit decisioning</span><span>Counterparty risk</span><span>Risk scoring</span><span>Device intelligence</span></div></div>
-    <div class="pil"><span class="a2b"><svg class="ic"><use href="#i-ShieldCheck"/></svg></span><span class="pn">Pillar 3</span><h3>Compliance</h3><p class="pl">Support obligations.</p><div class="tags"><span>AML screening</span><span>Transaction monitoring</span><span>Regulatory intelligence</span><span>Compliance tracker</span></div></div>
+  <p class="lead" style="max-width:none">Customers can buy one pillar or combine them. They never have to buy everything.</p>
+  <div class="p3">
+    <div class="p3c"><div class="p3h"><span class="a2b"><svg class="ic"><use href="#i-ScanFace"/></svg></span><span class="pn">Pillar 1</span></div><h3>Identity Verification</h3><p class="pl">Establish authenticity.</p><ul class="p3l"><li>KYC</li><li>KYB</li><li>Biometrics</li><li>Background checks</li></ul></div>
+    <div class="p3c"><div class="p3h"><span class="a2b"><svg class="ic"><use href="#i-Layers"/></svg></span><span class="pn">Pillar 2</span></div><h3>Risk Intelligence</h3><p class="pl">Understand exposure.</p><ul class="p3l"><li>Fraud</li><li>Credit decisioning</li><li>Counterparty risk</li><li>Risk scoring</li><li>Device intelligence</li></ul></div>
+    <div class="p3c"><div class="p3h"><span class="a2b"><svg class="ic"><use href="#i-ShieldCheck"/></svg></span><span class="pn">Pillar 3</span></div><h3>Compliance</h3><p class="pl">Support obligations.</p><ul class="p3l"><li>AML screening</li><li>Transaction monitoring</li><li>Regulatory intelligence</li><li>Compliance tracker</li></ul></div>
   </div>
-  <p class="fine">We support compliance outcomes. We do not guarantee that a customer is compliant.</p>
+  <div class="p3n">We support compliance outcomes. We do not guarantee that a customer is compliant.</div>
 </section>
 
 <section class="step wide s5">
