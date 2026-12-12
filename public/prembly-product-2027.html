@@ -204,6 +204,22 @@
   .p3n { margin-top:clamp(12px,2.4vh,20px); background:#f3faf9; border:1px solid #d8ece9; border-radius:10px; padding:12px 18px; font-size:15px; color:var(--muted); }
   @media (max-height:740px){ .p3l li { padding-top:4px; padding-bottom:4px; font-size:15px; } .p3c h3 { font-size:20px; } .p3h { margin-bottom:8px; } .p3c .pl { margin-bottom:8px; } }
   @media (max-width:900px){ .p3 { grid-template-columns:1fr; } }
+  @media (min-width:901px){
+    .s5 .eng2 { background:#eaf7f5; color:#1b2b2a; border:1.5px solid var(--brand); } .s5 .eng2 h3 { color:#1b2b2a; }
+    .s5 .eng2 em { color:var(--brand-dark); text-transform:uppercase; letter-spacing:.1em; font-size:11px; font-weight:700; }
+    .s5 .eng2 p { color:var(--muted); }
+    .s5 .conn span { border:1px solid #e3ebea; border-radius:8px; padding:3px 12px; }
+    .s5 .a2d4.sd { grid-template-columns:repeat(3,1fr); gap:10px 12px; }
+    .s5 .a2d4.sd .a2d { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:8px; color:#fff; padding:0 14px; min-height:clamp(34px,5.2vh,44px); font-size:14px; }
+    .s5 .a2d4.sd .a2d:nth-child(-n+5) { border-top:1px solid rgba(255,255,255,.22); }
+    .s5 .eng2 { padding:clamp(10px,1.8vh,16px) 18px clamp(10px,1.8vh,16px) 80px !important; } .s5 .eng2 p { font-size:14px; line-height:1.4; } .s5 .eng2 .a2b { width:42px; height:42px; font-size:22px; top:clamp(12px,2vh,18px); }
+    .s5 .conn { height:clamp(24px,3.6vh,32px) !important; }
+    .s5 .base { padding:clamp(10px,1.8vh,16px) 22px clamp(10px,1.8vh,16px) !important; } .s5 .base .bh { margin-bottom:8px; }
+    .s5 .a2d4.sd { gap:8px 12px; } .s5 .a2d4.sd .a2d { min-height:clamp(30px,4.6vh,38px); font-size:13.5px; }
+    .s5 .note { font-size:14.5px !important; margin-top:clamp(8px,1.4vh,12px) !important; padding-top:8px !important; padding-bottom:8px !important; }
+    .s5 .note { background:#f3faf9; border:1px solid #d8ece9; border-radius:10px; padding:12px 18px; max-width:none; }
+  }
+  @media (min-width:901px) and (max-height:740px){ .s5 .a2d4.sd .a2d { min-height:28px !important; } .s5 .eng2 p { font-size:13.5px !important; } }
   @media (max-width:900px){
     .step.title0.on { grid-template-columns:1fr; }
     .t0r { padding:28px 24px 44px; } .t0t:nth-child(even) { transform:none; }
@@ -484,7 +500,7 @@
 <section class="step wide s5">
   <div class="kicker">Engines and data</div>
   <h2>Two engines, one shared data infrastructure</h2>
-  <p class="lead">Two engines power every pillar. Both run on the same data foundation.</p>
+  <p class="lead" style="margin-bottom:clamp(6px,1.2vh,12px)">Two engines power every pillar. Both run on the same data foundation.</p>
   <div class="engs">
     <div class="eng2"><span class="a2b"><svg class="ic"><use href="#i-BrainCircuit"/></svg></span><h3>Sandra SI</h3><em>Intelligence engine</em><p>Reads the evidence and produces scores, insights, investigations and recommendations. External agents use approved tools through the MCP Server.</p></div>
     <div class="eng2"><span class="a2b"><svg class="ic"><use href="#i-BookOpen"/></svg></span><h3>Policy Engine</h3><em>Policy and decision engine</em><p>Applies the customer's approved policies and returns an outcome, the reasons and an audit reference. Policies are versioned and testable.</p></div>
