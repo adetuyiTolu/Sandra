@@ -251,6 +251,16 @@
   .mxc { background:#fff; border:1px solid #e3ebea; border-radius:12px; padding:clamp(10px,1.8vh,16px) 14px; font-size:14px; line-height:1.4; color:#3b4a49; box-shadow:0 1px 2px rgba(23,118,109,.05),0 8px 20px rgba(23,118,109,.05); }
   @media (min-width:901px) and (max-height:800px){ .mx { gap:8px; margin-top:8px; } .mxc { font-size:13px; line-height:1.35; padding:9px 12px; } .mxh b { font-size:14.5px; } }
   @media (max-width:900px){ .mx { grid-template-columns:1fr; } .mxh { display:none; } .mxr { margin-top:8px; } .mxc::before { content:attr(data-s); display:block; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brand-dark); margin-bottom:3px; } }
+  .chans .ch { display:flex; flex-direction:column; }
+  .chans .ch { padding:clamp(14px,2.4vh,22px) 20px clamp(14px,2.4vh,22px) !important; border-top:1px solid #e3ebea !important; }
+  .chans .ch .a2b { position:static; width:44px; height:44px; border-radius:11px; font-size:23px; margin-bottom:clamp(10px,2vh,18px); }
+  .chans .ch h3 { font-size:19px; }
+  .chans .ch p:not(.bf) { font-size:15.5px; line-height:1.45; margin-bottom:clamp(12px,2vh,18px); }
+  .ch .bf { margin-top:auto; padding-top:12px; border-top:1px solid #e3ebea; color:#1b2b2a !important; font-size:15px !important; font-weight:600; }
+  .ch .bf em { display:block; font-style:normal; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brand-dark); margin-bottom:3px; }
+  @media (min-width:901px){ .agrees { grid-template-columns:repeat(4,1fr) !important; } .ag .t em { font-size:14px; } .ag .t b { font-size:16.5px; } }
+  h1, h2 { text-wrap:balance; }
+  @media (min-width:901px){ .trio > div:not(:last-child), .sp:not(.s5), .st { border-top-width:1px !important; border-top-color:#e3ebea !important; } .sp.s5 { border-top-color:#17766d !important; } }
   @media (max-width:900px){
     .step.title0.on { grid-template-columns:1fr; }
     .t0r { padding:28px 24px 44px; } .t0t:nth-child(even) { transform:none; }
@@ -538,7 +548,7 @@
   </div>
   <div class="conn"><i></i><i></i><span>both draw on the same data</span></div>
   <div class="base"><div class="bh"><h3>Shared data infrastructure</h3><em>What Prembly knows</em></div><div class="a2d4 sd"><div class="a2d"><svg class="ic"><use href="#i-Network"/></svg><span>Trust Graph</span></div><div class="a2d"><svg class="ic"><use href="#i-Users"/></svg><span>Customer 360</span></div><div class="a2d"><svg class="ic"><use href="#i-Shield"/></svg><span>Vault</span></div><div class="a2d"><svg class="ic"><use href="#i-Globe"/></svg><span>OSINT</span></div><div class="a2d"><svg class="ic"><use href="#i-Landmark"/></svg><span>Govt Database</span></div><div class="a2d"><svg class="ic"><use href="#i-Database"/></svg><span>Fraud Bank</span></div><div class="a2d"><svg class="ic"><use href="#i-ScanSearch"/></svg><span>Watchlists</span></div><div class="a2d"><svg class="ic"><use href="#i-Scale"/></svg><span>Regulatory Knowledge Base</span></div><div class="a2d"><svg class="ic"><use href="#i-Cloud"/></svg><span>Enterprise Data Network</span></div><div class="a2d"><svg class="ic"><use href="#i-Combine"/></svg><span>Entity Resolution</span></div></div></div>
-  <div class="note"><b>The rule of thumb:</b> Sandra says what the evidence suggests. The Policy Engine applies approved policy. Sandra can recommend a change but never quietly overrides a rule.</div>
+  <div class="note"><b>The rule of thumb:</b> Sandra SI says what the evidence suggests. The Policy Engine applies approved policy. Sandra SI can recommend a change but never quietly overrides a rule.</div>
 </section>
 
 <section class="step wide">
@@ -572,7 +582,7 @@
     <div class="dr"><b>Orchestration</b><span>Coordinates models, tools and data across a workflow.</span></div>
     <div class="dr"><b>MCP Server</b><span>Lets approved external agents find and use our tools, within strict limits.</span></div>
   </div>
-  <div class="note"><b>The boundary:</b> Sandra says what the evidence suggests. It never presents an inference as fact, and never overrides a rule on its own.</div>
+  <div class="note"><b>The boundary:</b> Sandra SI says what the evidence suggests. It never presents an inference as fact, and never overrides a rule on its own.</div>
 </section>
 
 <section class="step wide ag8s">
@@ -624,10 +634,10 @@
   <div class="kicker">How customers reach it</div>
   <h2>Four ways in, one platform</h2>
   <div class="chans">
-    <div class="ch"><h3>Dashboard</h3><p>Workspaces for onboarding, risk, compliance and admin teams.</p></div>
-    <div class="ch"><h3>APIs and SDKs</h3><p>Modular APIs with sandbox, docs, webhooks and usage reporting.</p></div>
-    <div class="ch"><h3>Sandra and MCP</h3><p>Ask Sandra directly, or let approved external agents call our tools with strict limits.</p></div>
-    <div class="ch"><h3>Enterprise deployment</h3><p>Dedicated or private setups when security or residency demands it, from standard options.</p></div>
+    <div class="ch"><span class="a2b"><svg class="ic"><use href="#i-Monitor"/></svg></span><h3>Dashboard</h3><p>Workspaces for onboarding, risk, compliance and admin teams.</p><p class="bf"><em>Best for</em>Analysts, risk and ops teams</p></div>
+    <div class="ch"><span class="a2b"><svg class="ic"><use href="#i-Code"/></svg></span><h3>APIs and SDKs</h3><p>Modular APIs with sandbox, docs, webhooks and usage reporting.</p><p class="bf"><em>Best for</em>Product and engineering teams</p></div>
+    <div class="ch"><span class="a2b"><svg class="ic"><use href="#i-Bot"/></svg></span><h3>Sandra SI Chat and MCP</h3><p>Ask Sandra SI directly, or let approved external agents call our tools with strict limits.</p><p class="bf"><em>Best for</em>Analysts and partner agents</p></div>
+    <div class="ch"><span class="a2b"><svg class="ic"><use href="#i-Shield"/></svg></span><h3>Enterprise deployment</h3><p>Dedicated or private setups when security or residency demands it, from standard options.</p><p class="bf"><em>Best for</em>Large and regulated customers</p></div>
   </div>
   <div class="onep"><b>One platform</b><span>Same capabilities, permissions, pricing and audit trail in every channel.</span></div>
 </section>
@@ -639,7 +649,7 @@
   <div class="a2">
     <div class="a2row"><div class="a2lab"><b class="a2nm">Sector workspaces</b><span>What each customer sees</span></div><div class="a2body a2tiles5"><div class="a2t"><svg class="ic"><use href="#i-Landmark"/></svg><span>Banks</span><small>Customers, AML</small></div><div class="a2t"><svg class="ic"><use href="#i-Wallet"/></svg><span>Fintechs</span><small>Users, Payments</small></div><div class="a2t"><svg class="ic"><use href="#i-Shield"/></svg><span>Insurance</span><small>Policyholders, Claims</small></div><div class="a2t"><svg class="ic"><use href="#i-Truck"/></svg><span>Logistics</span><small>Drivers, Shipments</small></div><div class="a2t"><svg class="ic"><use href="#i-Smartphone"/></svg><span>Telco</span><small>Subscribers, SIMs</small></div></div></div>
     <div class="a2gap"><div class="a2arr"><svg class="ic"><use href="#i-ArrowUp"/></svg></div></div>
-    <div class="a2row"><div class="a2lab"><b class="a2nm">Configuration</b><span>Versioned, set per sector</span></div><div class="a2body a2tiles5 cfg"><div class="a2t">Labels and menus</div><div class="a2t">Dashboards</div><div class="a2t">Workflows</div><div class="a2t">Sandra prompts</div><div class="a2t">Policy packs</div></div></div></div>
+    <div class="a2row"><div class="a2lab"><b class="a2nm">Configuration</b><span>Versioned, set per sector</span></div><div class="a2body a2tiles5 cfg"><div class="a2t">Labels and menus</div><div class="a2t">Dashboards</div><div class="a2t">Workflows</div><div class="a2t">Sandra SI prompts</div><div class="a2t">Policy packs</div></div></div></div>
     <div class="a2gap"><div class="a2arr"><svg class="ic"><use href="#i-ArrowUp"/></svg></div></div>
     <div class="a2row"><div class="a2lab"><b class="a2nm">Shared core</b><span>Reused as is</span></div><div class="a2body a2tiles5"><div class="a2t dk"><svg class="ic"><use href="#i-Network"/></svg><span>Trust objects</span></div><div class="a2t dk"><svg class="ic"><use href="#i-Layers"/></svg><span>Shared capabilities</span></div><div class="a2t dk"><svg class="ic"><use href="#i-BrainCircuit"/></svg><span>Sandra SI</span></div><div class="a2t dk"><svg class="ic"><use href="#i-BookOpen"/></svg><span>Policy Engine</span></div><div class="a2t dk"><svg class="ic"><use href="#i-Database"/></svg><span>Shared data</span></div></div></div>
   </div>
@@ -693,9 +703,9 @@
     <div class="mxh"><span>Fourth</span><b>Scale what works</b></div>
     <div class="mxr"><span class="a2b"><svg class="ic"><use href="#i-Layers"/></svg></span><b>Product and platform</b></div>
     <div class="mxc" data-s="First">Map every product to the pillars. Set shared standards and baseline the numbers.</div>
-    <div class="mxc" data-s="Second">One joined up onboarding and risk workflow. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra.</div>
+    <div class="mxc" data-s="Second">One joined up onboarding and risk workflow. Mature Customer 360, Entity Resolution and Vault. Pilot Sandra SI.</div>
     <div class="mxc" data-s="Third">Grow monitoring and AML cases. Pilot Trust Graph, Fraud Bank enrichment and credit decisioning.</div>
-    <div class="mxc" data-s="Fourth">Sell Sandra and the Policy Engine on their own. Retire weak products. Plan 2028.</div>
+    <div class="mxc" data-s="Fourth">Sell Sandra SI and the Policy Engine on their own. Retire weak products. Plan 2028.</div>
     <div class="mxr"><span class="a2b"><svg class="ic"><use href="#i-ReceiptText"/></svg></span><b>Advanced Billing</b></div>
     <div class="mxc" data-s="First">Map how every product is billed today. Design one billing model, from startup to enterprise.</div>
     <div class="mxc" data-s="Second">Launch for startups and growing teams: simple plans and one invoice across products.</div>
@@ -738,15 +748,17 @@
   </div>
 </section>
 
-<section class="step">
+<section class="step wide">
   <div class="kicker">Agreement</div>
-  <div class="head-row"><h2 style="margin-bottom:18px">Review to agree</h2><div class="tally" id="tally">0 of 5 agreed</div></div>
+  <div class="head-row"><h2 style="margin-bottom:18px">Review to agree</h2><div class="tally" id="tally">0 of 7 agreed</div></div>
   <div class="agrees">
     <button class="ag" role="checkbox" aria-checked="false"><span class="ab"><svg class="ic"><use href="#i-Blocks"/></svg></span><span class="box"></span><span class="t"><b>The structure</b><em>Three pillars, supported by Sandra SI, the Policy Engine and the shared data infrastructure.</em></span></button>
     <button class="ag" role="checkbox" aria-checked="false"><span class="ab"><svg class="ic"><use href="#i-ClipboardCheck"/></svg></span><span class="box"></span><span class="t"><b>The product inventory</b><em>Every product is classed as available, beta, pilot or research, with a clear owner.</em></span></button>
     <button class="ag" role="checkbox" aria-checked="false"><span class="ab"><svg class="ic"><use href="#i-Users"/></svg></span><span class="box"></span><span class="t"><b>The design partners</b><em>First workflows chosen, with demand and data permissions confirmed.</em></span></button>
     <button class="ag" role="checkbox" aria-checked="false"><span class="ab"><svg class="ic"><use href="#i-ShieldCheck"/></svg></span><span class="box"></span><span class="t"><b>The platform basics</b><em>Common controls and migration principles set before we widen the range.</em></span></button>
     <button class="ag" role="checkbox" aria-checked="false"><span class="ab"><svg class="ic"><use href="#i-ChartLine"/></svg></span><span class="box"></span><span class="t"><b>The baselines and targets</b><em>Agreed with every function, then turned into initiatives and PRDs.</em></span></button>
+    <button class="ag" role="checkbox" aria-checked="false"><span class="ab"><svg class="ic"><use href="#i-BrainCircuit"/></svg></span><span class="box"></span><span class="t"><b>The innovation bets</b><em>The short list we back to catch up and stay ahead. It stays open and is not final.</em></span></button>
+    <button class="ag" role="checkbox" aria-checked="false"><span class="ab"><svg class="ic"><use href="#i-ReceiptText"/></svg></span><span class="box"></span><span class="t"><b>Billing and onboarding</b><em>Advanced Billing, and onboarding built for new countries and sectors.</em></span></button>
     <div class="aim"><span>The aim</span><p>Prembly should be the infrastructure institutions rely on to know who they are dealing with, understand the risk, apply their policies and stay compliant.</p></div>
   </div>
 </section>
@@ -778,7 +790,7 @@
   }
   document.getElementById('back').onclick = () => go(i - 1);
   document.getElementById('next').onclick = () => go(i === steps.length - 1 ? 0 : i + 1);
-  const tally = () => { const n = document.querySelectorAll('.ag[aria-checked="true"]').length, t = document.getElementById('tally'); t.textContent = n === 5 ? 'All agreed' : n + ' of 5 agreed'; t.classList.toggle('done', n === 5); };
+  const tally = () => { const n = document.querySelectorAll('.ag[aria-checked="true"]').length, t = document.getElementById('tally'); t.textContent = n === 7 ? 'All agreed' : n + ' of 7 agreed'; t.classList.toggle('done', n === 5); };
   document.querySelectorAll('.ag').forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); tally(); }));
   let sx=null, sy=null;
   document.addEventListener('touchstart', e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
